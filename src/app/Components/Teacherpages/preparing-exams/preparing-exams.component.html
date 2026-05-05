@@ -1,0 +1,61 @@
+<!-- <p>preparing-exams works!</p> -->
+<div *ngIf="apierror" class="alert alert-danger p-0 mt-1">
+    <p class="m-0 p-1">{{apierror}}</p>
+</div>
+<div class="container align-item-center row my-4 fw-bold">
+    <div class="my-2">
+        <label for="Classname"> اختر الصف</label>
+        <select name="Classname" id="Classname" class="form-control" required [(ngModel)]="Classname">
+            <option *ngFor="let opt of ClassNames" value={{opt}}>{{ opt}}</option>
+        </select>
+    </div>
+    <div class="my-2">
+        <h3> <label for="modelnumber">أدخل عدد النماذج</label></h3>
+        <input type="number" id="modelnumber" name="modelnumber" class="form-control" required
+            [(ngModel)]="modelnumber">
+    </div>
+</div>
+<div class="container w-25 align-item-center justify-content-center ms-auto">
+    <button class="btn btn-primary ms-auto mt-3 d-block" (click)="GetTablePreparingExam()">عرض</button>
+</div>
+
+<div *ngIf="ModelsView" class="container mt-4" dir="rtl">
+    <div class="table-responsive shadow-sm rounded">
+        <table class="table table-bordered table-striped table-hover text-center align-middle mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th class="py-3">الصف</th>
+                    <th class="py-3">إجمالي الطلاب</th>
+                    <th *ngFor="let modelName of ModelsView.modelNames" class="py-3">{{ modelName }}</th>
+                    <th class="py-3">دمج</th>
+                    <th class="py-3">دمج بصري</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let classItem of ModelsView.classes">
+                    <td class="fw-bold">{{ classItem.classFullId }}</td>
+                    <td class="table-light">{{ classItem.totalStudents }}</td>
+                    <td *ngFor="let modelCount of classItem.models">{{ modelCount }}</td>
+                    <td>{{ classItem.marge }}</td>
+                    <td>{{ classItem.viewMarge }}</td>
+                </tr>
+            </tbody>
+            <tfoot class="table-group-divider">
+                <tr class="fw-bold bg-light">
+                    <td class="bg-success text-white">الإجمالي</td>
+                    
+                    <td class="table-success">{{ sumColumn('totalStudents') }}</td>
+                    
+                    <td *ngFor="let m of ModelsView.modelNames; let i = index" class="table-success">
+                        {{ sumModelsColumn(i) }}
+                    </td>
+                    
+                    <td class="table-success">{{ sumColumn('marge') }}</td>
+                    
+                    <td class="table-success">{{ sumColumn('viewMarge') }}</td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+    <a (click)="Download() " class="btn btn-primary ms-auto mt-3 d-block">تنزيل   pdf </a>
+</div>

@@ -1,0 +1,192 @@
+<div *ngIf="apierror" class="alert alert-danger p-0 mt-1">
+    <p class="m-0 p-1">{{apierror}}</p>
+</div>
+<!-- *ngFor="let record of SchoolData.levels[0].grades;let i = index" -->
+<div>
+    <h5>إحصائيات المدرسة</h5>
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>ذكر</th>
+                <th>أنثى</th>
+                <th>مسلم</th>
+                <th>مسيحي</th>
+                <th>مستجد</th>
+                <th>باقي</th>
+                <th>مجمد</th>
+                <th>إجمالي</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>{{ SchoolData.totalMale }}</td>
+                <td>{{ SchoolData.totalFemale }}</td>
+                <td>{{ SchoolData.totalMuslim }}</td>
+                <td>{{ SchoolData.totalCruchin }}</td>
+                <td>{{ SchoolData.totalNew }}</td>
+                <td>{{ SchoolData.totalStay }}</td>
+                <td>{{ SchoolData.totalFreze }}</td>
+                <td>{{ SchoolData.totalStudents }}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div>
+        <a (click)="Download() " class="btn btn-primary ms-auto mt-3 d-block w-25">تنزيل   pdf </a>
+    </div>
+<div class="accordion" id="accordionPanelsStayOpenExample">
+    <div class="accordion-item">
+        <div class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-1g"
+                aria-expanded="true" aria-controls="panelsStayOpen-1g">
+                <h5> الاول الإعدادى</h5>
+            </button>
+            <table class="table table-bordered table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ذكر</th>
+                        <th>أنثى</th>
+                        <th>مسلم</th>
+                        <th>مسيحي</th>
+                        <th>مستجد</th>
+                        <th>باقي</th>
+                        <th>مجمد</th>
+                        <th>إجمالي</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>{{ SchoolData.levels[0].grades[0].totalMale }}</td>
+                        <td>{{ SchoolData.levels[0].grades[0].totalFemale }}</td>
+                        <td>{{ SchoolData.levels[0].grades[0].totalMuslim }}</td>
+                        <td>{{ SchoolData.levels[0].grades[0].totalCruchin }}</td>
+                        <td>{{ SchoolData.levels[0].grades[0].totalNew }}</td>
+                        <td>{{ SchoolData.levels[0].grades[0].totalStay }}</td>
+                        <td>{{ SchoolData.levels[0].grades[0].totalFreze }}</td>
+                        <td>{{ SchoolData.levels[0].grades[0].totalStudents }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div id="panelsStayOpen-1g" class="accordion-collapse collapse">
+            <div class="accordion-body">
+                <table class="table table-bordered table-striped">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>الفصل</th>
+                            <th>ذكر</th>
+                            <th>أنثى</th>
+                            <th>مسلم</th>
+                            <th>مسيحي</th>
+                            <th>مستجد</th>
+                            <th>باقي</th>
+                            <th>مجمد</th>
+                            <th>إجمالي</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let record of SchoolData.levels[0].grades[0].classes;let i = index">
+                            <td><a (click)="Getstudents(record.classId)">{{ record.className }}</a></td>
+                            <td>{{ record.totalMale }}</td>
+                            <td>{{ record.totalFemale }}</td>
+                            <td>{{ record.totalMuslim }}</td>
+                            <td>{{ record.totalCruchin }}</td>
+                            <td>{{ record.totalNew }}</td>
+                            <td>{{ record.totalStay }}</td>
+                            <td>{{ record.totalFreze }}</td>
+                            <td>{{ record.totalStudents }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="accordion-item">
+        <div class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-2g"
+                aria-expanded="true" aria-controls="panelsStayOpen-2g">
+                <h5> الثاني الإعدادى</h5>
+            </button>
+            <table class="table table-bordered table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ذكر</th>
+                        <th>أنثى</th>
+                        <th>مسلم</th>
+                        <th>مسيحي</th>
+                        <th>مستجد</th>
+                        <th>باقي</th>
+                        <th>مجمد</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>{{ SchoolData.levels[0].grades[1].totalMale }}</td>
+                        <td>{{ SchoolData.levels[0].grades[1].totalFemale }}</td>
+                        <td>{{ SchoolData.levels[0].grades[1].totalMuslim }}</td>
+                        <td>{{ SchoolData.levels[0].grades[1].totalCruchin }}</td>
+                        <td>{{ SchoolData.levels[0].grades[1].totalNew }}</td>
+                        <td>{{ SchoolData.levels[0].grades[1].totalStay }}</td>
+                        <td>{{ SchoolData.levels[0].grades[1].totalFreze }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div id="panelsStayOpen-2g" class="accordion-collapse collapse">
+            <div class="accordion-body">
+                <table class="table table-bordered table-striped">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>الفصل</th>
+                            <th>ذكر</th>
+                            <th>أنثى</th>
+                            <th>مسلم</th>
+                            <th>مسيحي</th>
+                            <th>مستجد</th>
+                            <th>باقي</th>
+                            <th>مجمد</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let record of SchoolData.levels[0].grades[1].classes;let i = index">
+                            <td><a (click)="Getstudents(record.classId)">{{ record.className }}</a></td>
+                            <td>{{ record.totalMale }}</td>
+                            <td>{{ record.totalFemale }}</td>
+                            <td>{{ record.totalMuslim }}</td>
+                            <td>{{ record.totalCruchin }}</td>
+                            <td>{{ record.totalNew }}</td>
+                            <td>{{ record.totalStay }}</td>
+                            <td>{{ record.totalFreze }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<div *ngIf="Students.length > 0" class="container mt-5">
+    <div class="table-responsive shadow-sm">
+        <table class="table table-hover table-bordered text-center align-middle bg-white">
+            <thead class="table-dark">
+                <tr>
+                    <th>اسم الطالب</th>
+                    <th>النوع</th>
+                    <th>الديانة</th>
+                    <th>الدمج</th>
+                    <th>الحالة</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let student of Students">
+                    <td class="fw-bold">{{student.name}}</td>
+                    <td>{{student.gender}}</td>
+                    <td>{{student.religion}}</td>
+                    <td>{{student.margeType}}</td>
+                    <td>
+                        <span class="badge bg-secondary">{{student.status}}</span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

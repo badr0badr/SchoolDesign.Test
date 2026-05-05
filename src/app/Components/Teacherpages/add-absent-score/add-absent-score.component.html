@@ -1,0 +1,178 @@
+<div *ngIf="apierror" class="alert alert-danger p-0 mt-1">
+    <p class="m-0 p-1">{{apierror}}</p>
+</div>
+
+<div class="row mt-3" *ngIf="!IsUpdating">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover table-striped">
+                <thead class="table-dark THhight">
+                    <tr>
+                        <th class="text-center">م</th>
+                        <th>المادة</th>
+                        <th>الإسبوع</th>
+                        <th>الفصل</th>
+                        <th>اسم الطالب</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let student of ScoreData; let i = index">
+                        <td class="text-center">{{ i + 1 }}</td>
+                        <td>{{ student.subjectName }}</td>
+                        <td>{{ student.weekName }}</td>
+                        <td>{{ student.classFullId }}</td>
+                        <td>{{ student.studentName }}</td>
+                        <td><button (click)="ShowStudentData(i)" class="btn btn-primary">تعديل</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-3" *ngIf="IsUpdating">
+    <div class="col-md-4 my-2">
+        <h4 class="text-center mb-3">الإسبوع : {{Data.weekName}}</h4>
+    </div>
+    <div class="col-md-4 my-2">
+        <h4 class="text-center mb-3">المادة : {{Data.subjectName}}</h4>
+    </div>
+    <div class="col-md-4 my-2">
+        <h4 class="text-center mb-3">الفصل : {{Data.classFullId}}</h4>
+    </div>
+    <div #targetElement class="col-md-12 my-2">
+        <h4 class="text-center mb-3">اسم الطالب : {{Data.studentName}}</h4>
+    </div>
+            <ng-container *ngIf="Data.level===1">
+            <div class="col-6 col-md-4 my-2">
+                <label>كراس اداء صفى</label>
+                <input type="number" class="form-control" name="Classwork" [(ngModel)]="Data.classwork" (input)="ChangeIsValid()">
+                <div *ngIf="this.Data.classwork < 0 || this.Data.classwork > 20" class="alert alert-danger p-0 mt-1">
+                    <p class="m-0 p-1">الدرجه من 0 الي 20</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 my-2">
+                <label>الواجبات المنزلية</label>
+                <input type="number" class="form-control" name="Homework" [(ngModel)]="Data.homework" (input)="ChangeIsValid()">
+                <div *ngIf="this.Data.homework < 0 || this.Data.homework > 20" class="alert alert-danger p-0 mt-1">
+                    <p class="m-0 p-1">الدرجه من 0 الي 20</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 my-2">
+                <label>كراس النشاط</label>
+                <input type="number" class="form-control" name="Activity" [(ngModel)]="Data.activity" (input)="ChangeIsValid()">
+                <div *ngIf="this.Data.activity < 0 || this.Data.activity > 20" class="alert alert-danger p-0 mt-1">
+                    <p class="m-0 p-1">الدرجه من 0 الي 20</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 my-2">
+                <label>تقييم أسبوعى</label>
+                <input type="number" class="form-control" name="Review" [(ngModel)]="Data.review" (input)="ChangeIsValid()"/>
+                <div *ngIf="this.Data.review < 0 || this.Data.review > 20" class="alert alert-danger p-0 mt-1">
+                    <p class="m-0 p-1">الدرجه من 0 الي 20</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 my-2">
+                <label>مهام شفهية</label>
+                <input type="number" class="form-control" name="Oral" [(ngModel)]="Data.oral" (input)="ChangeIsValid()"/>
+                <div *ngIf="this.Data.oral < 0 || this.Data.oral > 10" class="alert alert-danger p-0 mt-1">
+                    <p class="m-0 p-1">الدرجه من 0 الي 10</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 my-2">
+                <label>مهام مهارية</label>
+                <input type="number" class="form-control" name="Missions" [(ngModel)]="Data.missions" (input)="ChangeIsValid()"/>
+                <div *ngIf="this.Data.missions < 0 || this.Data.missions > 5" class="alert alert-danger p-0 mt-1">
+                    <p class="m-0 p-1">الدرجه من 0 الي 5</p>
+                </div>
+            </div>
+            <div class="col-md-4 my-2">
+                <label>الحضور و المواظبة</label>
+                <input type="number" class="form-control" name="Behavior" [(ngModel)]="Data.behavior" (input)="ChangeIsValid()">
+                <div *ngIf="this.Data.behavior < 0 || this.Data.behavior > 5" class="alert alert-danger p-0 mt-1">
+                    <p class="m-0 p-1">الدرجه من 0 الي 5</p>
+                </div>
+            </div>
+        </ng-container>
+        <ng-container *ngIf="Data.level===2">
+            <div class="col-6 col-md-4 my-2">
+                <label>الواجبات المنزلية</label>
+                <input type="number" class="form-control" name="Homework" [(ngModel)]="Data.homework" (input)="ChangeIsValid()"/>
+                <div *ngIf="this.Data.homework < 0 || this.Data.homework > 5" class="alert alert-danger p-0 mt-1">
+                    <p class="m-0 p-1">الدرجه من 0 الي 5</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 my-2">
+                <label>كراس النشاط</label>
+                <input type="number" class="form-control" name="Activity" [(ngModel)]="Data.activity" (input)="ChangeIsValid()"/>
+                <div *ngIf="this.Data.activity < 0 || this.Data.activity > 5" class="alert alert-danger p-0 mt-1">
+                    <p class="m-0 p-1">الدرجه من 0 الي 5</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 my-2">
+                <label>تقييم أسبوعى</label>
+                <input type="number" class="form-control" name="Review" [(ngModel)]="Data.review" (input)="ChangeIsValid()"/>
+                <div *ngIf="this.Data.review < 0 || this.Data.review > 5" class="alert alert-danger p-0 mt-1">
+                    <p class="m-0 p-1">الدرجه من 0 الي 5</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 my-2">
+                <label>مهام الأدائية</label>
+                <input type="number" class="form-control" name="Missions" [(ngModel)]="Data.missions" (input)="ChangeIsValid()"/>
+                <div *ngIf="this.Data.missions < 0 || this.Data.missions > 10" class="alert alert-danger p-0 mt-1">
+                    <p class="m-0 p-1">الدرجه من 0 الي 10</p>
+                </div>
+            </div>
+            <div class="col-md-4 my-2">
+                <label>المواظبة و السلوك</label>
+                <input type="number" class="form-control" name="Behavior" [(ngModel)]="Data.behavior" (input)="ChangeIsValid()">
+                <div *ngIf="this.Data.behavior < 0 || this.Data.behavior > 5" class="alert alert-danger p-0 mt-1">
+                    <p class="m-0 p-1">الدرجه من 0 الي 5</p>
+                </div>
+            </div>
+        </ng-container>
+        <ng-container *ngIf="Data.level===3">
+            <div class="col-6 col-md-4 my-2">
+                <label>تقييم أسبوعى</label>
+                <input type="number" class="form-control" name="Review" [(ngModel)]="Data.review" (input)="ChangeIsValid()"/>
+                <div *ngIf="this.Data.review < 0 || this.Data.review > 20" class="alert alert-danger p-0 mt-1">
+                    <p class="m-0 p-1">الدرجه من 0 الي 20</p>
+                </div>
+            </div>
+            <div class=" col-6 col-md-4 my-2">
+                <label>الواجبات المنزلية</label>
+                <input type="number" class="form-control" name="Homework" [(ngModel)]="Data.homework" (input)="ChangeIsValid()">
+                <div *ngIf="this.Data.homework < 0 || this.Data.homework > 10" class="alert alert-danger p-0 mt-1">
+                    <p class="m-0 p-1">الدرجه من 0 الي 10</p>
+                </div>
+            </div>
+            <div class="col-md-4 my-2">
+                <label>المواظبة و السلوك</label>
+                <input type="number" class="form-control" name="Behavior" [(ngModel)]="Data.behavior"
+                    (input)="ChangeIsValid()">
+                <div *ngIf="this.Data.behavior < 0 || this.Data.behavior > 10" class="alert alert-danger p-0 mt-1">
+                    <p class="m-0 p-1">الدرجه من 0 الي 10</p>
+                </div>
+            </div>
+        </ng-container>
+        <ng-container *ngIf="Data.level===4">
+            <div class="col-6 my-2">
+                <label>تقييم أسبوعى</label>
+                <input type="number" class="form-control" name="Review" [(ngModel)]="Data.review" (input)="ChangeIsValid()"/>
+                <div *ngIf="this.Data.review < 0 || this.Data.review > 20" class="alert alert-danger p-0 mt-1">
+                    <p class="m-0 p-1">الدرجه من 0 الي 20</p>
+                </div>
+            </div>
+            <div class="col-6 my-2">
+                <label>الواجبات المنزلية</label>
+                <input type="number" class="form-control" name="Homework" [(ngModel)]="Data.homework"
+                    (input)="ChangeIsValid()">
+                <div *ngIf="this.Data.homework < 0 || this.Data.homework > 10" class="alert alert-danger p-0 mt-1">
+                    <p class="m-0 p-1">الدرجه من 0 الي 10</p>
+                </div>
+            </div>
+        </ng-container>
+        <button [disabled]="!IsValid" (click)="SaveScore()" class="btn btn-primary ms-auto mt-3 d-block">إضافة
+            درجات</button>
+</div>

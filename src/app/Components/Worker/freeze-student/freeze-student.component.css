@@ -1,0 +1,28 @@
+.exam-cover {
+    width: 210mm;
+    min-height: 297mm;
+    height: 297mm;
+    margin: 20px auto;
+    padding: 15px;
+    background: white;
+    border: 2px solid #000;
+    direction: rtl;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.Qr-code-img {
+    width: 130px;
+    height: 130px;
+}
+
+.Qr-code-img-border {
+    text-align: center;
+    width: 136px;
+}
+.Qr-code-text {
+    font-size: 12px;
+}
+.font20{
+    font-size: large;
+}

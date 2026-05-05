@@ -1,0 +1,81 @@
+<div *ngIf="apierror" class="alert alert-danger p-0 mt-1">
+    <p class="m-0 p-1">{{apierror}}</p>
+</div>
+<div class="row mt-2">
+    <div class="col-md-4 mt-2">
+                <label for="TeacherId"> الفصل</label>	
+        <select class="form-control" name="ClassId" [(ngModel)]="ClassId">
+            <option disabled selected value=''> --فصل--</option>
+            <option *ngFor="let opt of ClassIds" value={{opt.id}}>{{ opt.name }}</option>
+        </select>
+    </div>
+    <div class="col-md-4 mt-2">
+                <label for="TeacherId"> الأسبوع </label>	
+        <select class="form-control" name="ClassId" [(ngModel)]="WeekId">
+            <option disabled selected value=''> --الاسبوع--</option>
+            <option *ngFor="let opt of WeekIds" value={{opt.id}}>{{ opt.name }}</option>
+        </select>
+    </div>
+    <div class="col-md-4 mt-2 text-center">
+        <button (click)="GetAbssent()" class="btn btn-primary ms-auto mt-3">عرض</button>
+    </div>
+</div>
+<div class="row mt-3 text-center" *ngIf="Absent">
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th rowspan="2">م</th>
+                <th rowspan="2">اسم الطالب</th>
+                <ng-container *ngIf="Absent.students.length > 0">
+                    <th *ngFor="let day of Absent.students[0].studentDays">
+                        <div>{{ day.name }}</div>
+                    </th>
+                </ng-container>
+            </tr>
+            <tr>
+                <ng-container *ngIf="Absent.students.length > 0">
+                    <th *ngFor="let day of Absent.students[0].studentDays">
+                        {{ day.day }}
+                    </th>
+                </ng-container>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let student of Absent.students ; let i = index">
+                <td>{{i+1 }}</td>
+                <td>{{ student.studentName }}</td>
+                <ng-container *ngFor="let detail of student.studentDays">
+                    <td *ngIf="detail.isExist===5">
+                        <i class="fa-solid fa-minus"></i>
+                    </td>
+                    <td *ngIf="detail.isExist===4" class="bg-warning ">
+                        <i class="fa-solid fa-minus"></i>
+                    </td>
+                    <td *ngIf="detail.isExist===3" class="text-success">
+                        <i class="fa-solid fa-check"></i>
+                    </td>
+                    <td *ngIf="detail.isExist===2" class="text-warning">
+                        <i class="fa-regular fa-circle-xmark"></i>
+                        <!-- <button type="button" class="btn btn-lg btn-primary" data-bs-toggle="popover"
+                            data-bs-title="Popover title" data-bs-content={{ detail.reason }}>
+                            </button> -->
+                    </td>
+                    <td *ngIf="detail.isExist===1" class="text-warning">
+
+                        <a data-bs-toggle="tooltip" [attr.data-bs-title]="detail.reason"><i
+                                class="fa-solid fa-xmark"></i></a>
+                        <!-- <button type="button" class="btn btn-lg btn-primary" data-bs-toggle="popover"
+                            data-bs-title="Popover title" data-bs-content={{ detail.reason }}>
+                            </button> -->
+                    </td>
+                    <td *ngIf="detail.isExist===0" class="text-danger">
+                        <i class="fa-solid fa-xmark"></i>
+                    </td>
+                    <td *ngIf="detail.isExist===-3" class="text-danger">
+                        {{ detail.reason }}
+                    </td>
+                </ng-container>
+            </tr>
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,69 @@
+<div *ngIf="apierror" class="alert alert-danger p-0 mt-1">
+    <p class="m-0 p-1">{{apierror}}</p>
+</div>
+<div class="mt-2">
+    <form [formGroup]="AddCertificateform" (ngSubmit)="AddCertificateSetting(AddCertificateform)">
+        <div class="my-2">
+            <label for="ClassName">الصف</label>
+            <select name="ClassName" id="ClassName" class="form-control" required formControlName="ClassName">
+                <option *ngFor="let opt of ClassesNames" value={{opt}}>{{ opt }}</option>
+            </select>
+            <div *ngIf="AddCertificateform.get('ClassName')?.touched && AddCertificateform.get('ClassName')?.errors"
+                class="alert alert-danger p-0 mt-1">
+                <p class="m-0 p-1" *ngIf="AddCertificateform.get('ClassName')?.errors?.['required']">الوظيفة مطلوبة</p>
+            </div>
+        </div>
+        <div class="my-2">
+            <label for="Month">الشهر</label>
+            <select name="Month" id="Month" class="form-control" required formControlName="Month">
+                <option *ngFor="let opt of Months" value={{opt.id}}>{{ opt.name }}</option>
+            </select>
+            <div *ngIf="AddCertificateform.get('Month')?.touched && AddCertificateform.get('Month')?.errors"
+                class="alert alert-danger p-0 mt-1">
+                <p class="m-0 p-1" *ngIf="AddCertificateform.get('Month')?.errors?.['required']">الوظيفة مطلوبة</p>
+            </div>
+        </div>
+        <div class="my-2">
+            <label for="WeekId">الإسبوع</label>
+            <select name="WeekId" id="WeekId" class="form-control" required formControlName="WeekId">
+                <option *ngFor="let opt of WeekIds" value={{opt.id}}>{{ opt.name }}</option>
+            </select>
+            <div *ngIf="AddCertificateform.get('WeekId')?.touched && AddCertificateform.get('WeekId')?.errors"
+                class="alert alert-danger p-0 mt-1">
+                <p class="m-0 p-1" *ngIf="AddCertificateform.get('WeekId')?.errors?.['required']">الوظيفة مطلوبة</p>
+            </div>
+        </div>
+        <button [disabled]="AddCertificateform.invalid" class="btn btn-primary ms-auto mt-3 d-block">
+            <span>إضافة</span>
+        </button>
+    </form>
+</div>
+<div *ngIf="CertificateSetting.length>0" class="mt-3">
+    <table class="table table-bordered table-striped text-center">
+        <thead>
+            <tr>
+                <th>الصف</th>
+                <th>الشهر</th>
+                <th>الإسبوع</th>
+                <th></th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let Cs of CertificateSetting">
+                <td>{{Cs.className}}</td>
+                <td>{{Cs.month}}</td>
+                <td>{{Cs.weekName}}</td>
+                <td *ngIf="!Cs.startExam"><button (click)="StartExam(Cs.id)" class="btn btn-danger">بدأ رصد
+                        الإمتحانات</button></td>
+                <td *ngIf="Cs.startExam"><button (click)="Createertificate(Cs.id)" class="btn btn-danger">إنشاء
+                        الشهادات</button></td>
+                <td><button (click)="DeleteCertificateSetting(Cs.id)" class="btn btn-danger">حذف</button></td>
+            </tr>
+        </tbody>
+    </table>
+    <div *ngIf="SaveErrors">
+        <h3>{{SaveErrors.message}}</h3>
+        <p *ngFor="let error of SaveErrors.data">{{error}}</p>
+    </div>
+</div>

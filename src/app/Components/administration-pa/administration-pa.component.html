@@ -1,0 +1,203 @@
+<div class="container mt-4" dir="rtl">
+<!-- نقل معلم  -->
+  <div *ngIf="targetSection === 'move-teacher'" class="animate__animated animate__fadeIn">
+    <h4 class="text-primary mb-3 text-center fw-bold">طلبات نقل المعلمين</h4>
+    <div class="table-responsive">
+      <table class="table table-bordered align-middle text-center shadow-sm">
+        <thead class="table-dark">
+          <tr>
+            <th style="width: 30%;">اسم المعلم</th>
+            <th style="width: 25%;">المدرسة المنقول منها</th>
+            <th style="width: 25%;">المدرسة المنقول إليها</th>
+            <th style="width: 20%;">القرار</th>
+          </tr>
+        </thead>
+        <tbody class="table-light">
+          <tr *ngFor="let item of transferRequests">
+            <td class="fw-bold">{{item.name}}</td>
+            <td>{{item.from}}</td>
+            <td>{{item.to}}</td>
+            <td>
+              <div class="d-grid gap-1 justify-content-center">
+                <button class="btn btn-success btn-sm" style="width: 60px;" (click)="processAction(item.id, 'approve')">✔</button>
+                <button class="btn btn-danger btn-sm" style="width: 60px;" (click)="processAction(item.id, 'reject')">✖</button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+<!-- ندب معلم -->
+  <div *ngIf="targetSection === 'assign-teacher'" class="animate__animated animate__fadeIn">
+    <h4 class="text-primary mb-3 text-center fw-bold">طلبات ندب المعلمين</h4>
+    <div class="table-responsive">
+      <table class="table table-bordered align-middle text-center shadow-sm">
+        <thead class="table-dark">
+          <tr>
+            <th style="width: 30%;">اسم المعلم</th>
+            <th style="width: 25%;">المدرسة الأصلية</th>
+            <th style="width: 25%;">المدرسة المنتدب إليها</th>
+            <th style="width: 20%;">القرار</th>
+          </tr>
+        </thead>
+        <tbody class="table-light">
+          <tr *ngFor="let item of transferRequests">
+            <td class="fw-bold">{{item.name}}</td>
+            <td>{{item.from}}</td>
+            <td>{{item.to}}</td>
+            <td>
+              <div class="d-grid gap-1 justify-content-center">
+                <button class="btn btn-success btn-sm" style="width: 60px;" (click)="processAction(item.id, 'approve')">✔</button>
+                <button class="btn btn-danger btn-sm" style="width: 60px;" (click)="processAction(item.id, 'reject')">✖</button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+<!-- اضافه مستخدم -->
+  <div *ngIf="targetSection === 'add-user'" class="animate__animated animate__fadeIn">
+    <div class="card shadow-sm border-0 mb-4">
+      <div class="card-header bg-primary text-white text-center fw-bold">إضافة مستخدم جديد</div>
+      <div class="card-body">
+        <form class="row g-3 text-end">
+          <div class="col-md-6">
+            <label class="form-label fw-bold">الاسم</label>
+            <input type="text" class="form-control text-end">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-bold">الوظيفة</label>
+            <select class="form-select text-end">
+              <option selected disabled>اختر...</option>
+              <option>مدير</option>
+              <option>شئون عاملين</option>
+            </select>
+          </div>
+          <div class="col-12 text-center mt-4">
+            <button type="submit" class="btn btn-success px-5 rounded-pill shadow-sm">إضافة مستخدم</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <table class="table table-bordered text-center shadow-sm">
+      <thead class="table-dark"><tr><th>الاسم</th><th>الوظيفة</th><th>الإجراء</th></tr></thead>
+      <tbody class="table-light">
+        <tr>
+          <td class="fw-bold">محمد حسين</td>
+          <td>شئون عاملين</td>
+          <td><button class="btn btn-danger btn-sm px-3 rounded-pill">حذف</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+<!-- اعاده تعيين الحساب -->
+  <div *ngIf="targetSection === 'reset-account'" class="animate__animated animate__fadeIn">
+    <div class="card shadow-sm border-0 mb-4 border-danger">
+      <div class="card-header bg-primary text-white text-center fw-bold">إعادة تعيين الحساب</div>
+      <div class="card-body p-4 text-end">
+        <form class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label fw-bold">اسم المستخدم</label>
+            <select class="form-select text-end"><option>محمد حسين</option></select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-bold">اختر اللون المفضل</label>
+            <select class="form-select text-end">
+              <option>🔴 أحمر</option><option>🔵 أزرق</option><option>🟢 أخضر</option>
+            </select>
+          </div>
+          <div class="col-12 text-center mt-4">
+            <button class="btn btn-danger px-5 rounded-pill shadow">إعادة تعيين الحساب</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+<!-- احصائيات  -->
+<div *ngIf="targetSection === 'admin-stats'">
+  <div class="d-flex justify-content-center gap-2 mb-3">
+    <button class="btn btn-sm" [class.btn-dark]="statTab === 'general'" (click)="statTab = 'general'">عامة</button>
+    <button class="btn btn-sm" [class.btn-dark]="statTab === 'stages'" (click)="statTab = 'stages'">مراحل</button>
+    <button class="btn btn-sm" [class.btn-dark]="statTab === 'schools'" (click)="statTab = 'schools'">مدارس</button>
+  </div>
+  <div *ngIf="statTab === 'general'">
+    <p class="alert alert-secondary text-center py-1">إحصاء عام للإدارة</p>
+    <table class="table table-bordered text-center">
+      <thead class="table-dark">
+        <tr><th>الوظيفة</th><th>العدد</th><th>النصاب</th><th>إجمالي الحصص</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of generalStats">
+          <td>{{item.job}}</td><td>{{item.count}}</td><td>{{item.quota}}</td><td>{{item.total}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div *ngIf="statTab === 'stages'">
+    <select class="form-select mb-2" (change)="statTab = 'schools'">
+      <option selected disabled>-- اختر المرحلة --</option>
+      <option>ابتدائي</option><option>إعدادي</option><option>ثانوي</option>
+    </select>
+    <p class="alert alert-primary text-center py-1">إحصاء المرحلة</p>
+    <table class="table table-bordered text-center">
+      <thead class="table-dark">
+        <tr><th>الوظيفة</th><th>العدد</th><th>النصاب</th><th>إجمالي الحصص</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of stageStats">
+          <td>{{item.job}}</td><td>{{item.count}}</td><td>{{item.quota}}</td><td>{{item.total}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="statTab === 'schools'">
+    <p class="alert alert-success text-center py-1">إحصاء المدارس</p>
+    <table class="table table-bordered text-center">
+      <thead class="table-success text-dark">
+        <tr><th>اسم المدرسة</th><th>العدد</th><th>النصاب</th><th>إجمالي الحصص</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of schoolStats">
+          <td>{{item.schoolName}}</td><td>{{item.count}}</td><td>{{item.quota}}</td><td>{{item.total}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<!-- بيان العجز والزياده  -->
+<div *ngIf="targetSection === 'admin-gap'"> 
+  <h4 class="text-center my-3">بيان العجز والزيادة</h4>
+  <div class="table-responsive">
+    <table class="table table-bordered text-center">
+      <thead class="table-light">
+        <tr>
+          <th>الوظيفة</th>
+          <th>عدد المعلمين</th>
+          <th>النصاب القانوني</th>
+          <th>إجمالي الحصص الأسبوعية</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of gapData">
+          <td>{{row.job}}</td>
+          <td>{{row.count}}</td>
+          <td>{{row.quota}}</td>
+          <td>{{row.totalLessons}}</td>
+        </tr>
+        <tr class="fw-bold">
+          <td>الإجمالي</td>
+          <td>100</td> <td>-</td>
+          <td>160</td> </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+</div>

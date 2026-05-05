@@ -1,0 +1,23 @@
+<div *ngIf="apierror" class="alert alert-danger p-0 mt-1">
+    <p class="m-0 p-1">{{apierror}}</p>
+</div>
+<div class="row mt-2">
+<div class="col-md-4 mt-2">
+    <label for="ClassId"> الفصل</label>	
+    <select class="form-control" name="ClassId" [(ngModel)]="ClassId" (change)="GetPDF()">
+        <option disabled selected value=''>الفصل</option>
+        <option *ngFor="let opt of ClassIds" value={{opt.id}}>{{ opt.name }}</option>
+    </select>
+</div>
+<div class="col-md-4 mt-2">
+    <label for="Month">الشهر</label>	
+    <select class="form-control" name="Month" [(ngModel)]="Month" (change)="GetPDF()">
+        <option disabled selected value=''>الفصل</option>
+        <option *ngFor="let opt of Months" value={{opt.id}}>{{ opt.name }}</option>
+    </select>
+</div>
+</div>
+<div *ngIf="IsActive" class="d-flex justify-content-around mt-3">
+    <a (click)="Download('Score')" class="btn btn-primary">تحميل سجل الرصد</a>
+    <a (click)="Download('Absent')" class="btn btn-primary">تحميل سجل الغياب</a>
+</div>

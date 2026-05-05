@@ -1,0 +1,57 @@
+Font{
+    font-weight: 700;
+
+}
+
+
+.support-container {
+    position: fixed;
+    bottom: 40px;
+    right: 1px;
+    z-index: 999;
+    direction: rtl;
+}
+
+.support-fab {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    background-color: #01d41de5; 
+    border-radius: 50px;
+    padding: 5px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    max-width: 55px; 
+    height: 55px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.icon-circle {
+    min-width: 45px;
+    height: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: rgb(0, 0, 0);
+    font-size: 24px;
+}
+
+.text-label {
+    color: rgb(0, 0, 0);
+    font-size: 16px;
+    font-weight: bold;
+    white-space: nowrap;
+    opacity: 0;
+    transition: 0.3s;
+    margin-right: 0;
+}
+
+.support-fab:hover {
+    max-width: 200px; 
+    padding: 5px 20px 5px 5px;
+}
+
+.support-fab:hover .text-label {
+    opacity: 1;
+    margin-left: 10px;
+}

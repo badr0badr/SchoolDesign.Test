@@ -1,0 +1,79 @@
+
+<div *ngIf="apierror" class="alert alert-danger p-0 mt-1">
+    <p class="m-0 p-1">{{apierror}}</p>
+</div>
+
+<div class="row mt-3">
+    <div class="col-md-4">
+        <label for="TeacherId"> المادة </label>
+        <select class="form-control" name="SubjectId" [(ngModel)]="subjectId">
+            <!-- <option disabled selected value=''>الماده</option> -->
+            <option *ngFor="let opt of Subjects" value={{opt.id}}>{{ opt.name }}</option>
+        </select>
+    </div>
+    <div class="col-md-4">
+        <label for="TeacherId"> شهر </label>
+        <select class="form-control" name="ClassId" [(ngModel)]="month">
+            <!-- <option disabled selected value=''>شهر</option> -->
+            <option *ngFor="let opt of Months" value={{opt.id}}>{{ opt.name }}</option>
+        </select>
+    </div>
+</div>
+
+<div class="row mt-3">
+    <div class="col-md-3">
+        <button class="btn btn-primary" (click)="onSearch()">بحث</button>
+    </div>
+</div>
+<div class="row mt-3" *ngIf="data.length>0">
+    <div class="table-responsive col-md-12">
+        <table class="table table-bordered table-striped text-center">
+            <thead>
+                <tr class="table-dark">
+                    <th>الفصل</th>
+                    <th *ngFor="let week of Weeks">{{week}}</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let item of data let row = index">
+                    <td>{{ item.classFullId }}</td>
+                    <td *ngFor="let score of item.weekChecked ; let i = index">
+                         <!-- <i *ngIf="score===true" class="fa-solid fa-check text-success"></i> -->
+                        <!-- <i *ngIf="score===true" class="fa-solid fa-check text-success"></i> -->
+                         <a (click)="GetReport(item.classId,score.weekId)"><i *ngIf="score.check" class="fa-solid fa-check text-success"></i> </a>
+                        <i  *ngIf="!score.check" class="fa-solid fa-xmark text-danger"></i>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+<div class="table-responsive mt-3" *ngIf="Students.length>0">
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th class="text-center">م</th>
+                <th>الاسم</th>
+                <th>تقييم أسبوعى</th>
+                <th>الواجبات المنزلية</th>
+                <th>المواظبة و السلوك</th>
+                <th>المجموع</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let student of Students; let i = index">
+                <td class="text-center">{{ (i + 1) }}</td>
+                <td>{{ student.name }}</td>
+                <td>{{ student.review }}</td>
+                <td>{{ student.homework }}</td>
+                <td>{{ student.behavior }}</td>
+                <td>{{ student.total }}</td>
+            </tr>
+        </tbody>
+    </table>
+    <div>
+        <a (click)="Download() " class="btn btn-primary ms-auto mt-3 d-block w-25">تحميل التقرير</a>
+    </div>
+</div>

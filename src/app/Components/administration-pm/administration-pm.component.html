@@ -1,0 +1,81 @@
+<div *ngIf="SectionName === 'pm-absent'" class="animate__animated animate__fadeIn">   
+    <div class="text-end mb-3">
+        <h4 class="fw-bold text-center" *ngIf="selectedStageAttendance === ''">إجمالي الغياب اليومي للمراحل</h4>
+        <h4 class="fw-bold text-center" *ngIf="selectedStageAttendance !== ''">إجمالي الغياب اليومي لمرحلة ({{selectedStageAttendance}})</h4>
+    </div>
+
+    <div *ngIf="selectedStageAttendance === ''" class="table-responsive shadow-sm">
+        <table class="table table-bordered text-center align-middle">
+            <thead class="bg-dark text-white">
+                <tr>
+                    <th>المرحلة</th>
+                    <th>إجمالي الطلبة</th>
+                    <th>إجمالي الحاضرين</th>
+                    <th>إجمالي الغائبين</th>
+                    <th>نسبة الحضور</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let stage of attendanceStagesData">
+                    <td>
+                        <a href="javascript:void(0)" (click)="selectStageAttendance(stage.name)" class="text-primary fw-bold text-decoration-none">
+                            {{stage.name}}
+                        </a>
+                    </td>
+                    <td>{{stage.total}}</td>
+                    <td>{{stage.present}}</td>
+                    <td>{{stage.absent}}</td>
+                    <td class="fw-bold">{{stage.ratio}}%</td>
+                </tr>
+                <tr class="table-light fw-bold">
+                    <td>الإجمالي</td>
+                    <td>2000</td>
+                    <td>1850</td>
+                    <td>150</td>
+                    <td>92.5%</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div *ngIf="selectedStageAttendance !== ''" class="animate__animated animate__slideInLeft">
+        <div class="mb-2">
+            <button class="btn btn-sm btn-outline-secondary" (click)="selectedStageAttendance = ''">
+                <i class="fa fa-arrow-right"></i> رجوع للمراحل
+            </button>
+        </div>
+        <div class="table-responsive shadow-sm">
+            <table class="table table-bordered text-center align-middle">
+                <thead class="bg-dark text-white">
+                    <tr>
+                        <th>اسم المدرسة</th>
+                        <th>إجمالي الطلبة</th>
+                        <th>إجمالي الحاضرين</th>
+                        <th>إجمالي الغائبين</th>
+                        <th>نسبة الحضور</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let school of attendanceSchoolsData">
+                        <td class="fw-bold text-secondary">{{school.name}}</td>
+                        <td>{{school.total}}</td>
+                        <td>{{school.present}}</td>
+                        <td>{{school.absent}}</td>
+                        <td class="fw-bold">{{school.ratio}}%</td>
+                    </tr>
+                    <tr class="table-light fw-bold">
+                        <td>إجمالي المرحلة</td>
+                        <td>600</td>
+                        <td>550</td>
+                        <td>50</td>
+                        <td>91.6%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+<!--  نفس الاحصائيات اللي عند مسئول المرحله  -->
+  
+
+</div>

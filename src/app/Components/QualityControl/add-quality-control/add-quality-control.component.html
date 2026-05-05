@@ -1,0 +1,15 @@
+<div *ngIf="apierror" class="alert alert-danger p-0 mt-1">
+    <p class="m-0 p-1">{{apierror}}</p>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mt-2">
+        <label for="TeacherId"> اسم المعلم </label>
+        <select class="form-control" name="ClassId" [(ngModel)]="Teachers" [(ngModel)]="TeacherId">
+            <option *ngFor="let opt of Teachers" value={{opt.id}}>{{opt.name}}</option>
+        </select>
+    </div>
+    <button (click)="SaveQuality()" class="btn btn-primary mt-3">إضافة </button>
+</div>
+
+<!-- <h3> مراقب الجودة الحالي : {{qualityControl}}</h3> -->

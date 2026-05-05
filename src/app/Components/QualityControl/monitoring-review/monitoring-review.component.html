@@ -1,0 +1,177 @@
+<div *ngIf="apierror" class="alert alert-danger p-0 mt-1">
+    <p class="m-0 p-1">{{apierror}}</p>
+</div>
+<div class="row">
+    <div class="col-md-3 mt-2">
+        <label for="TeacherId"> الشهر </label>
+        <select class="form-control" name="ClassId" [(ngModel)]="Month" (change)="GetWeeksForMonth()">
+            <option *ngFor="let opt of Months" value={{opt.id}}>{{ opt.name }}</option>
+        </select>
+    </div>
+    <div class="col-md-3 mt-2">
+        <label for="TeacherId"> الأسبوع</label>
+        <select class="form-control" name="WeekId" required [(ngModel)]="WeekId">
+            <option *ngFor="let opt of WeekIds" value={{opt.id}}>{{ opt.name }}</option>
+        </select>
+    </div>
+
+    <div class="col-md-3 mt-2">
+        <label for="TeacherId">الصف</label>
+        <select name="ClassId" class="form-control" [(ngModel)]="Grade">
+            <option *ngFor="let opt of Grads" value={{opt}}>{{ opt}}</option>
+        </select>
+    </div>
+
+    <div class="col-md-3 mt-2 text-center">
+        <button (click)="GetMonitorGrades()" class="btn btn-primary ms-auto mt-3">عرض</button>
+    </div>
+</div>
+<div class="table-responsive mt-4" *ngIf="MonitorData">
+    <table class="table table-bordered text-center">
+        <thead class="bg-light">
+            <tr>
+                <th> الفصل</th>
+                <th *ngFor="let subjectName of MonitorData.subjects">
+                    {{ subjectName }}
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let cls of MonitorData.classes">
+                <td class="fw-bold">{{ cls.className }}</td>
+
+                <td *ngFor="let sub of cls.subjects">
+                    <i *ngIf="sub.status === 1" class="fa-solid fa-check text-success"> </i>
+                    <i *ngIf="sub.status === -1" class="fa-solid fa-xmark text-danger"></i>
+                    <a (click)="GetScores(WeekId,sub.subjectId,cls.classId)" *ngIf="sub.status === 0"><i
+                            class="fa-solid fa-check text-warning"></i></a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="row mt-3" *ngIf="MonitorScore">
+    <div class="row">
+        <div class="col-md-4 text-center">
+            المعلم : {{MonitorScore.teacherName}}
+        </div>
+        <div class="col-md-4 text-center">
+            الفصل : {{MonitorScore.classFullId}}
+        </div>
+        <div class="col-md-4 text-center">
+            المادة : {{MonitorScore.subjectName}}
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover table-striped">
+                <thead class="table-dark THhight">
+                    <tr>
+                        <th class="text-center">م</th>
+                        <th>الاسم</th>
+                        <ng-container *ngIf="MonitorScore.level===1">
+                            <th >
+                                <div >كراس اداء صفى</div>
+                            </th>
+                            <th>
+                                <div>كراس الواجب</div>
+                            </th>
+                            <th>
+                                <div>كراس النشاط</div>
+                            </th>
+                            <th>
+                                <div>تقييم أسبوعى</div>
+                            </th>
+                            <th>
+                                <div>مهام شفهية</div>
+                            </th>
+                            <th>
+                                <div>مهام مهارية</div>
+                            </th>
+                            <th>
+                                <div>حضور و مواظبة</div>
+                            </th>
+                        </ng-container>
+                        <ng-container *ngIf="MonitorScore.level===2">
+                            <th>
+                                <div>كراس الواجب</div>
+                            </th>
+                            <th>
+                                <div>كراس النشاط</div>
+                            </th>
+                            <th>
+                                <div>تقييم أسبوعى</div>
+                            </th>
+                            <th>
+                                <div>المهام الأدائية</div>
+                            </th>
+                            <th>
+                                <div>المواظبة و السلوك</div>
+                            </th>
+                        </ng-container>
+                        <ng-container *ngIf="MonitorScore.level===3">
+                            <th>
+                                <div>تقييم أسبوعى</div>
+                            </th>
+                            <th>
+                                <div>الواجبات المنزلية</div>
+                            </th>
+                            <th>
+                                <div>المواظبة و السلوك</div>
+                            </th>
+                        </ng-container>
+                        <ng-container *ngIf="MonitorScore.level===4">
+                            <th>
+                                <div>تقييم أسبوعى</div>
+                            </th>
+                            <th>
+                                <div>الواجبات المنزلية</div>
+                            </th>
+                        </ng-container>
+                        <th>
+                            <div>الغياب</div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let student of MonitorScore.scores; let i = index">
+                        <td class="text-center">{{ i + 1 }}</td>
+                        <td>{{ student.name }}</td>
+                        <ng-container *ngIf="MonitorScore.level===1">
+                            <td>{{ student.classwork }}</td>
+                            <td>{{ student.homework }}</td>
+                            <td>{{ student.activity }}</td>
+                            <td>{{ student.review }}</td>
+                            <td>{{ student.oral }}</td>
+                            <td>{{ student.missions }}</td>
+                            <td>{{ student.behavior }}</td>
+                        </ng-container>
+                        <ng-container *ngIf="MonitorScore.level===2">
+                            <td>{{ student.homework }}</td>
+                            <td>{{ student.activity }}</td>
+                            <td>{{ student.review }}</td>
+                            <td>{{ student.missions }}</td>
+                            <td>{{ student.behavior }}</td>
+                        </ng-container>
+                        <ng-container *ngIf="MonitorScore.level===3">
+                            <td>{{ student.review }}</td>
+                            <td>{{ student.homework }}</td>
+                            <td>{{ student.behavior }}</td>
+                        </ng-container>
+                        <ng-container *ngIf="MonitorScore.level===4">
+                            <td>{{ student.review }}</td>
+                            <td>{{ student.homework }}</td>
+                        </ng-container>
+                        <td>{{ student.absent }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="d-flex justify-content-between mt-3">
+             <button (click)="ComfirmSave(MonitorScore.weekId,MonitorScore.subjectId,MonitorScore.classId)" class="btn btn-success">تم المراجعة</button>
+             <button (click)="RestSave(MonitorScore.weekId,MonitorScore.subjectId,MonitorScore.classId,MonitorScore.teacherName)" class="btn btn-warning">إعادة الرصد</button>
+             <button (click)="CancelView()" class="btn btn-danger">إلغاء</button>
+    </div>
+</div>

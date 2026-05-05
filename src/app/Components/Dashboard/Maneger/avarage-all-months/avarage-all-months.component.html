@@ -1,0 +1,67 @@
+<div *ngIf="apierror" class="alert alert-danger p-0 mt-1">
+    <p class="m-0 p-1">{{apierror}}</p>
+</div>
+<div class="row mt-2">
+    <div class="col-md-4 mt-2">
+      <label for="TeacherId"> شهر </label>
+        <select class="form-control" name="ClassId" [(ngModel)]="Month">
+            <option disabled selected value=''>شهر</option>
+            <option *ngFor="let opt of Months" value={{opt.id}}>{{ opt.name }}</option>
+        </select>
+    </div>
+    <div class="col-md-4 mt-2 text-center">
+        <button (click)="GetData()" class="btn btn-primary ms-auto mt-3">عرض</button>
+    </div>
+</div>
+<div class="container-fluid mt-4">
+  <div class="card shadow">
+    <div class="card-header bg-primary text-white">
+      <h3 class="mb-0">{{ data.reportName }}</h3>
+    </div>
+    
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover table-striped align-middle text-center">
+          <thead class="table-dark">
+            <tr>
+              <th rowspan="2" class="align-middle">Student Name</th>
+              <th rowspan="2" class="align-middle">Class</th>
+              <th *ngFor="let subName of subjectNames" colspan="5">
+                {{ subName }}
+              </th>
+            </tr>
+            <tr>
+              <ng-container *ngFor="let subName of subjectNames">
+                <th class="small py-1">Rev</th>
+                <th class="small py-1">HW</th>
+                <th class="small py-1">Beh</th>
+                <th class="small py-1 bg-secondary text-white border-white">Total</th>
+                <th class="small py-1">Exam</th>
+              </ng-container>
+            </tr>
+          </thead>
+          
+          <tbody>
+            <tr *ngFor="let student of data.averageReport">
+              <td class="text-start fw-bold">{{ student.studentName }}</td>
+              <td><span class="badge bg-light text-dark border">{{ student.classFullId }}</span></td>
+              
+              <ng-container *ngFor="let subName of subjectNames">
+                <ng-container *ngTemplateOutlet="metricCells; context: { $implicit: getSubjectData(student, subName) }">
+                </ng-container>
+              </ng-container>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #metricCells let-report>
+  <td>{{ report?.review }}</td>
+  <td>{{ report?.homework }}</td>
+  <td>{{ report?.behavior }}</td>
+  <td class="fw-bold table-primary">{{ report?.total }}</td>
+  <td>{{ report?.exam }}</td>
+</ng-template>

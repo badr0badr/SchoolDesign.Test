@@ -1,0 +1,105 @@
+<div *ngIf="Students.length===0" class="row mt-3">
+    <div class="col-md-3 mt-2">
+                <label for="ClassId"> الفصل</label>	
+        <select class="form-control" name="ClassId" (change)="changeTC()" [(ngModel)]="TCID">
+            <option disabled selected value=''>فصل</option>
+            <option *ngFor="let opt of TeacherClassesIds" value={{opt.id}}>
+                <div>{{ opt.classFullId }}</div> ({{opt.subjectName}})
+            </option>
+        </select>
+    </div>
+    <div class="col-md-3 mt-2 text-center">
+        <button (click)="IsClassExist()" class="btn btn-primary ms-auto mt-3">الحصول</button>
+    </div>
+</div>
+
+<div *ngIf="apierror" class="alert alert-danger p-0 mt-1">
+    <p class="m-0 p-1">{{apierror}}</p>
+</div>
+
+<div *ngIf="Students.length>0" >
+    <div class="row mt-3">
+        <div class="col-md-6 my-2">
+            <h4 *ngIf="TeacherClassesId.id!==0" class="text-success text-center mb-3">فصل : {{ TeacherClassesId.classFullId
+                }}</h4>
+        </div>
+        <div class="col-md-6 my-2">
+            <h4 *ngIf="TeacherClassesId.id" class="text-success text-center mb-3">{{ MonthName }}</h4>
+        </div>
+        <div class="col-md-6 my-2">
+            <label>الطالب</label>
+            <select class="form-control mb-3" name="ClassId" [(ngModel)]="studentId" (change)="changestudentIndex()">
+                <option disabled selected value=''>طالب</option>
+                <option *ngFor="let opt of Students" value={{opt.id}}>{{ opt.name }}</option>
+            </select>
+        </div>
+        <div class="col-md-6 d-flex align-items-center justify-content-center my-2">
+            <h5>الطالب : {{StudentIndex+1}}) {{Students[StudentIndex].name}}</h5>
+        </div>
+        <div class="col-md-4 my-2">
+            <label>تقييم الشهري</label>
+            <input type="number" class="form-control" name="Review" [(ngModel)]="Review" placeholder="أدخل تقييم الشهري"
+                (input)="ValidateReview()" />
+            <div *ngIf="IsValidR===false" class="alert alert-danger p-0 mt-1">
+                <p class="m-0 p-1">الدرجه بين 0 الي 15</p>
+            </div>
+        </div>
+        <div class="col-md-2 my-2">
+            <label>إضافة للكل</label>
+            <input type="checkbox" class="form-check-input ms-2" name="IsForAll" [(ngModel)]="IsForAll"
+                (change)="IsAll()" />
+        </div>
+        <button [disabled]="Review===undefined|| IsValid===false"
+            (click)="SaveScore()" class="btn btn-primary ms-auto mt-3 d-block">إضافة درجه</button>
+    </div>
+    <div class="row mt-3">
+        <table class="table table-bordered">
+            <thead class="table-dark">
+                <tr>
+                    <th class="text-center">م</th>
+                    <th>الاسم</th>
+                    <th>تقييم الشهري</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let student of Students; let i = index" [ngClass]="{'table-danger':student.preAbsent===true}">
+                    <td class="text-center">{{ i + 1 }}</td>
+                    <td>{{ student.name }}</td>
+                    <td>{{ student.review }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="d-flex justify-content-between">
+            <button (click)="ViewAlert()" class="btn btn-primary">حفظ الدرجات </button>
+            <p class="text-center text-danger">الطلاب الغائبين سوف يتم تعديل درجاتهم تلقائياً إلي صفر عند الحفظ او الرفع</p>
+            <button (click)="ViewAlert2()" class="btn btn-primary">رفع الدرجات </button>
+    </div>
+</div>
+
+<div *ngIf="VAlert"
+    class="ViewAlert position-fixed z-3 top-0 bottom-0 start-0 end-0 d-flex justify-content-center align-items-center">
+    <div class="bg-white p-5 rounded">
+        <div class="text-center my-4">
+            <h2>هل تريد تأكيد حفظ بيانات الطلاب</h2>
+        </div>
+        <div class="d-flex justify-content-between my-3">
+            <button (click)="SaveStudentScore()" class="btn btn-primary">تأكيد حفظ الدرجات</button>
+            <button (click)="ViewAlert()" class="btn btn-primary">إلغاء</button>
+        </div>
+    </div>
+</div>
+
+<div *ngIf="VAlert2"
+    class="ViewAlert position-fixed z-3 top-0 start-0 end-0 bottom-0 d-flex justify-content-center align-items-center">
+    <div class="bg-white p-5 rounded">
+        <div class="text-center mb-4">
+            <h2>هل تريد تأكيد رفع بيانات الطلاب؟</h2>
+        </div>
+
+        <div class="d-flex justify-content-between my-3">
+            <button (click)="SaveStudentScoreOut()" class="btn btn-primary">تأكيد الرفع</button>
+            <button (click)="ViewAlert2()" class="btn btn-primary">إلغاء</button>
+        </div>
+    </div>
+</div>

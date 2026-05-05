@@ -1,0 +1,75 @@
+<div class="row my-4 ">
+    <div class="col-md-3"></div>
+    <div class="col-md-6">
+        <h1 class="text-center">إضافة شئون عاملين</h1>
+        <div *ngIf="apierror" class="alert alert-danger p-0 mt-1">
+            <p class="m-0 p-1">{{apierror}}</p>
+        </div>
+        <form [formGroup]="addteacherform" (ngSubmit)="addteacher(addteacherform)">
+            <div class="my-2">
+                <label for="name">اسم الموظف</label>
+                <input formControlName="name" type="text" id="name" name="name" class="form-control" maxlength="400">
+                <div *ngIf="addteacherform.get('name')?.touched && addteacherform.get('name')?.errors"
+                    class="alert alert-danger p-0 mt-1">
+                    <p class="m-0 p-1" *ngIf="addteacherform.get('name')?.errors?.['required']">اسم شؤون العاملين مطلوب
+                    </p>
+                    <p class="m-0 p-1" *ngIf="addteacherform.get('name')?.errors?.['maxlength']">اسم شؤون العاملين يجب
+                        أن يكون أقل من 400 حرف</p>
+                    <p class="m-0 p-1" *ngIf="addteacherform.get('name')?.errors?.['minlength']">اسم شؤون العاملين يجب
+                        أن يكون أكثر من 3 أحرف</p>
+                </div>
+            </div>
+            <div class="my-2">
+                <label for="name">الوظيفة</label>
+                <select class="form-control" name="RoleId" formControlName="RoleId" id="RoleId">
+                    <option selected value='PA'>شئون عاملين</option>
+                    <option selected value='SubManager'>نائب مدير</option>
+                </select>
+                <div *ngIf="addteacherform.get('RoleId')?.touched && addteacherform.get('RoleId')?.errors"
+                    class="alert alert-danger p-0 mt-1">
+                    <p class="m-0 p-1" *ngIf="addteacherform.get('RoleId')?.errors?.['required']">الوظيفة مطلوبة
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4 mt-2">
+                
+            </div>
+            <button [disabled]="addteacherform.invalid" class="btn btn-primary ms-auto mt-3 d-block">
+                <span>إضافة</span>
+            </button>
+        </form>
+    </div>
+    <div class="col-md-3"></div>
+</div>
+
+<div *ngIf="PAs.length>0">
+    <table class="table table-bordered table-striped text-center">
+        <thead>
+            <tr>
+                <th>اسم الموظف</th>
+                <th>حذف</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let Pa of PAs">
+                <td>{{Pa.name}}</td>
+                <td><button (click)="ViewAlert(Pa.id)" class="btn btn-danger">حذف</button></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div *ngIf="VAlert"
+    class="ViewAlert position-fixed z-3 top-0 bottom-0 start-0 end-0 d-flex justify-content-center align-items-center">
+    <div class="bg-white p-5 rounded">
+        <div class="text-center my-4">
+            <h2>هل تريد تأكيد حذف هذا العامل</h2>
+            <h2>سيتم حذف البيانات المرتبطة أيضًا</h2>
+        </div>
+        <div class="d-flex justify-content-between my-3">
+            <button (click)="ConfirmDelete()" class="btn btn-primary">تأكيد </button>
+            <button (click)="ViewAlert(0)" class="btn btn-primary">إلغاء</button>
+        </div>
+    </div>
+</div>
+

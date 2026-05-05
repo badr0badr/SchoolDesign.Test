@@ -1,0 +1,530 @@
+<div *ngIf="isloading"
+    class="loadingscreen position-fixed top-0 bottom-0 start-0 end-0 bg-white d-flex justify-content-center align-items-center">
+    <span class="loader"></span>
+</div>
+
+<nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+        <div class="d-flex align-items-center">
+            <img src="../../../../assets/Mlogo.png" alt="logo" class="logo me-2">
+            <!-- <h1 class="navbar-brand mb-0 text-bl">School</h1> -->
+        </div>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav d-flex justify-content-center w-100 ">
+                <!--              Adminstration                   -->
+                <!--        Adminstration Student manage      شئون طلاب    -->
+                <li *ngIf="Userdata.role==='AdminStudentSuper'" class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('sa-stats')"> إحصائيات </a>
+                </li>
+                <li *ngIf="Userdata.role==='AdminStudentSuper'" class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('AdminSendStudent')">نقل طالب</a>
+                </li>
+                <li *ngIf="Userdata.role==='AdminStudentSuper'" class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('AdminReports')">تقارير و شهادات</a>
+                </li>
+                <!--        Adminstration worker manage   (شئون عاملين)       -->
+                <li *ngIf="Userdata.role==='AdminWorkerSuper'" class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('move-teacher')">نقل معلم</a>
+                </li>
+                <li *ngIf="Userdata.role==='AdminWorkerSuper'" class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('assign-teacher')">ندب معلم</a>
+                </li>
+                <li *ngIf="Userdata.role==='AdminWorkerSuper'" class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('add-user')">إضافة مستخدم </a>
+                </li>
+                <li *ngIf="Userdata.role==='AdminWorkerSuper'" class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('reset-account')">إعادة حساب</a>
+                </li>
+                <li *ngIf="Userdata.role==='AdminWorkerSuper'" class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('admin-stats')">إحصائيات </a>
+                </li>
+                <li *ngIf="Userdata.role==='AdminWorkerSuper'" class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('admin-gap')"> بيان العجز و الزيادة</a>
+                </li>
+
+                <!--        Adminstration Stage manage   مسئول المرحله      -->
+                <li *ngIf="Userdata.role==='AdminStageManger'" class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('pm-absent')"> الغياب اليومي</a>
+                </li>
+                <li *ngIf="Userdata.role==='AdminStageManger'" class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('pm-stats')">احصائيات</a>
+                </li>
+                <li *ngIf="Userdata.role==='AdminStageManger'" class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('pm-gap')">بيان العجز و الزيادة</a>
+                </li>
+                <!--        Adminstration Super Teacher      توجيه فني   -->
+                <li *ngIf="Userdata.role==='AdminSuperTeacher'" class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('')">متابعة</a>
+                </li>
+                <li *ngIf="Userdata.role==='AdminSuperTeacher'" class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('')">احصائيات عامة</a>
+                </li>
+                <li *ngIf="Userdata.role==='AdminSuperTeacher'" class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('')">بيان العجز و الزيادة</a>
+                </li>
+                <li *ngIf="Userdata.role==='AdminSuperTeacher'" class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('')">إعداد الامتحان</a>
+                </li>
+                <!--        AdminManager          -->
+                <li *ngIf="Userdata.role==='AdminManager'" class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('')">احصائيات</a>
+                </li>
+                <li *ngIf="Userdata.role==='AdminManager'" class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('')">بيان العجز و الزيادة</a>
+                </li>
+                <!--------------------------    moderia      (شئون عاملين)     ------------------------------------------------------>
+                <li *ngIf="Userdata.role==='DirectorTeacherManage'" class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('DirectorAddUser')"> إضافة مستخدم </a>
+                </li>
+                <li *ngIf="Userdata.role==='DirectorTeacherManage'" class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('DirectorAddEntity')"> إضافة الجهة</a>
+                </li>
+                <li *ngIf="Userdata.role==='DirectorTeacherManage'" class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('DirectorResetAccount')"> إعادة حساب</a>
+                </li>
+                <li *ngIf="Userdata.role==='DirectorTeacherManage'" class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('')"> مراسلات </a>
+                </li>
+                <!--------------------------    moderia      ( التنسيق )     ------------------------------------------------------>
+                <li *ngIf="Userdata.role==='DirectorLM'" class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('')"> إحصائيات المعلمين </a>
+                </li>
+                <li *ngIf="Userdata.role==='DirectorLM'" class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('')">بيان العجز و الزيادة</a>
+                </li>
+                <!--------------------------------          student-adminsrtation     (شئون طلاب)    ---------------------------->
+                <li *ngIf="Userdata.role==='DirectorStudentManage'" class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('statistics-sa')">إحصائيات</a>
+                </li>
+                <!--------------------------     Adminstration Super Teacher  (التوجيه الفني)  --------------------------->
+                <li *ngIf="Userdata.role==='DirectorTG'" class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('statistics-tg')"> احصائيات المعلمين</a>
+                </li>
+                <li *ngIf="Userdata.role==='DirectorTG'" class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('')">بيان العجز و الزيادة</a>
+                </li>
+                <li *ngIf="Userdata.role==='DirectorTG'" class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('')"> متابعة الطلبة </a>
+                </li>
+                <!--------------------------  student-adminsrtation  مسئول المرحلة   --------------------------->
+                <li *ngIf="Userdata.role==='DirectorBM'" class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('')"> احصائيات عامة</a>
+                </li>
+                <li *ngIf="Userdata.role==='DirectorBM'" class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('')"> احصائيات الدرجات</a>
+                </li>
+                <li *ngIf="Userdata.role==='DirectorBM'" class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('')"> متابعة </a>
+                </li>
+                <!--             Manager-school               -->
+                <li *ngIf="Userdata.role==='Manager' || Userdata.role==='StudentSuper' || Userdata.role==='SubManager'"
+                    class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('Inspiction')">متابعة</a>
+                </li>
+                <li *ngIf="Userdata.role==='Manager' || Userdata.role==='SubManager'" class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('FinishClassDash')">نظرة عامة</a>
+                </li>
+                <li *ngIf="Userdata.role==='Manager' || Userdata.role==='SubManager'" class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('ManegerReports')">تقارير</a>
+                </li>
+                <li *ngIf="Userdata.role==='Manager'" class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('AddPA')">إضافة شئون عاملين</a>
+                </li>
+                <li *ngIf="Userdata.role==='Manager' || Userdata.role==='SubManager'" class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('AbsentShow')">دفتر الغياب</a>
+                </li>
+                <li *ngIf="Userdata.role==='Manager'" class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('ManPower')">القوة العاملة</a>
+                </li>
+                <!--                PA                         -->
+                <li *ngIf="Userdata.role==='PA'" class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('Inspiction')">متابعة</a>
+                </li>
+                <li *ngIf="Userdata.role==='PA'" class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('supervisor-pa')"> الاشراف </a>
+                </li>
+                <li *ngIf="Userdata.role==='PA' || Userdata.role==='SubManager'">
+                    <div class="dropdown">
+                        <button type="button" class="btn btn-transparent dropdown-toggle" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            <strong>إدارة المعلمين</strong>
+                        </button>
+                        <ul class="dropdown-menu secondary-bg">
+                            <li><a class="nav-link text-center" (click)="ChangSection('AddTeacher')">إضافة معلم</a></li>
+                            <li><a class="nav-link text-center" (click)="ChangSection('ChangeSupervisor')">تغيير
+                                    مشرف</a></li>
+                            <li><a class="nav-link text-center" (click)="ChangSection('add-quality-control')">مسئول جودة
+                                    التعليم</a></li>
+                            <li><a class="nav-link text-center" (click)="ChangSection('AddTeacherSubjects')">المواد
+                                    الفرعية</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li *ngIf="Userdata.role==='PA'" class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('edit-title')"> تعديل الوطيفة </a>
+                </li>
+                <li *ngIf="Userdata.role==='PA' || Userdata.role==='SubManager'" class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('ResetPassword')">تعيين كلمة المرور</a>
+                </li>
+                <!--                               StudentSuper                         -->
+                <li *ngIf="Userdata.role==='StudentSuper'" class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('FinishClassDash')">نظرة عامة</a>
+                </li>
+                <li *ngIf="Userdata.role==='StudentSuper'" class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('AbsentShow')">دفتر الغياب</a>
+                </li>
+                <li *ngIf="Userdata.role==='StudentSuper' || Userdata.role==='SubManager'" class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('Behavior5')">خمسة سلوك</a>
+                </li>
+                <li *ngIf="Userdata.role==='StudentSuper' || Userdata.role==='SubManager'" class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('AddClass')">إضافة فصل</a>
+                </li>
+                <li *ngIf="Userdata.role==='StudentSuper' || Userdata.role==='SubManager'">
+                    <div class="dropdown">
+                        <button type="button" class="btn btn-transparent dropdown-toggle" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            <strong>التقييمات والامتحانات </strong>
+                        </button>
+                        <ul class="dropdown-menu secondary-bg">
+                            <li class="nav-item">
+                                <a class="nav-link text-center"
+                                    (click)="ChangSection('monitoring-student-progress')">متابعة مستويات الطلبة</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-center" (click)="ChangSection('preparing-exams')">نمازج
+                                    إمتحانات</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-center" (click)="ChangSection('Exam-Setting')">إعدادات
+                                    إمتحانات</a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+                <li *ngIf="Userdata.role==='StudentSuper'" class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('SubjectClassShare')">نصاب المواد للصفوف</a>
+                </li>
+                <!--                               Worker                         -->
+                <li *ngIf="Userdata.role==='Worker'" class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('AbsentShow')">دفتر الغياب</a>
+                </li>
+                <li *ngIf="Userdata.role==='Worker' || Userdata.role==='StudentSuper'" class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('AddExamAbsent')">الغياب الإمتحانات</a>
+                </li>
+                <li *ngIf="Userdata.role==='Worker'" class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('Behavior5')">خمسة سلوك</a>
+                </li>
+                <li *ngIf="Userdata.role==='Worker' || Userdata.role==='StudentSuper' || Userdata.role==='SubManager'"
+                    class="nav-item">
+                    <div class="dropdown">
+                        <button type="button" class="btn btn-transparent dropdown-toggle" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            <strong>بيانات الطلاب</strong>
+                        </button>
+                        <ul class="dropdown-menu secondary-bg">
+                            <li><a class="nav-link text-center" (click)="ChangSection('GetStudent')">احصائيات عامة</a>
+                            </li>
+                            <li><a class="nav-link text-center" (click)="ChangSection('AddStudent')">إدخال جديد </a>
+                            </li>
+                            <li><a class="nav-link text-center" (click)="ChangSection('changeStudent')">تغيير حالة
+                                    طالب</a></li>
+                            <li><a class="nav-link text-center" (click)="ChangSection('typestudent')"> نوع الطالب</a>
+                            </li>
+                            <li><a class="nav-link text-center" (click)="ChangSection('mergastudent')"> حالات الدمج</a>
+                            </li>
+                            <li><a class="nav-link text-center" (click)="ChangSection('Religion')"> الديانة </a></li>
+                            <!-- <li><hr class="dropdown-divider"></li> -->
+                            <li><a hidden class="nav-link text-center" (click)="ChangSection('FreezeStudent')">تجميد
+                                    طالب</a></li>
+                            <li><a class="nav-link text-center" (click)="ChangSection('TransferStudent')">نقل طالب</a>
+                            </li>
+                            <li><a hidden class="nav-link text-center" (click)="ChangSection('DeleteStudent')">حذف
+                                    طالب</a></li>
+                            <li><a class="nav-link text-center" (click)="ChangSection('AbsentStudent')">تعديل غياب
+                                    طالب</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <!--                            TeacherSuper                         -->
+                <li *ngIf="Userdata.role==='TeacherSuper'" class="nav-item">
+                    <div class="dropdown">
+                        <button type="button" class="btn btn-transparent dropdown-toggle" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            <strong>الإشراف</strong>
+                        </button>
+                        <ul class="dropdown-menu secondary-bg">
+                            <li><a class="nav-link text-center" (click)="ChangSection('AssignTeacher')">تعيين معلم</a></li>
+                            <li><a class="nav-link text-center" (click)="ChangSection('super-plan')">الخطة</a></li>
+                            <li><a class="nav-link text-center" (click)="ChangSection('budget')">الميزانية</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li *ngIf="(Userdata.role==='Teacher'||Userdata.role==='TeacherSuper') && Userdata.hasSupervision"
+                    class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('dailysupervesion')"> الاشراف اليومي </a>
+                </li>
+                <!--                               Teacher                          -->
+
+                <li *ngIf="Userdata.role==='Teacher'||Userdata.role==='TeacherSuper'" class="nav-item">
+                    <div class="dropdown">
+                        <button type="button" class="btn btn-transparent dropdown-toggle" data-bs-toggle="dropdown"
+                            aria-expanded="false"> <strong>نظرة عامة</strong></button>
+                        <ul class="dropdown-menu secondary-bg">
+                            <li><a class="nav-link text-center" (click)="ChangSection('MainTDash')">متابعة</a></li>
+                            <li><a class="nav-link text-center" (click)="ChangSection('TeacherReports')">تقارير</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li *ngIf="Userdata.role==='Teacher'||Userdata.role==='TeacherSuper'" class="nav-item">
+                    <div class="dropdown">
+                        <button type="button" class="btn btn-transparent dropdown-toggle" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            <strong>إضافة درجات</strong>
+                        </button>
+                        <ul class="dropdown-menu secondary-bg">
+                            <li><a class="nav-link text-center" (click)="ChangSection('AddScore')">المهام الأسبوعية</a>
+                            </li>
+                            <li><a class="nav-link text-center" (click)="ChangSection('AddExamScore')">الشهرى
+                                    الامتحان</a></li>
+                            <li><a class="nav-link text-center" (click)="ChangSection('AddAbsentScore')">رصد
+                                    الاجازات</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li *ngIf="Userdata.role==='Teacher'||Userdata.role==='TeacherSuper'" class="nav-item">
+                    <a class="nav-link " style="margin-right: 14px; display:flex;"
+                        (click)="ChangSection('AbsentStudents')">الغياب</a>
+                </li>
+                <!--                               TekStatics                        -->
+                <li class="nav-item" *ngIf="Userdata.role==='Statics'">
+                    <a class="nav-link" (click)="ChangSection('Sheets')">كشوفات</a>
+                </li>
+                <li class="nav-item" *ngIf="Userdata.role==='Statics'">
+                    <a class="nav-link" (click)="ChangSection('TekAbsent')">غياب اسبوعي</a>
+                </li>
+                <!--                               All                         -->
+                <li *ngIf="Userdata.hasQuiltyControl===true " class="nav-item">
+                    <div class="dropdown">
+                        <button type="button" class="btn btn-transparent dropdown-toggle" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            <strong>جودة التعليم </strong>
+                        </button>
+                        <ul class="dropdown-menu secondary-bg">
+                            <li><a class="nav-link text-center" (click)="ChangSection('monitoring-review')">مراجعه الرصد</a></li>
+                            <li><a class="nav-link text-center" (click)="ChangSection('monitoring-review-exam')">مراجعه رصد الإمتحانات</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li hidden class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('Profile')">صفحة شخصيه</a>
+                </li>
+                <li hidden class="nav-item">
+                    <a class="nav-link" (click)="ChangSection('AllAvarageMonths')">AllAvarageMonths</a>
+                </li>
+            </ul>
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="btn btn-danger Logoutbtn" (click)="Logout()">تسجيل خروج <i
+                            class="fas fa-sign-out-alt"></i></a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+<div class="box">
+    <div
+        class="title-div d-flex justify-content-between align-items-center p-2 bg-box text-dark fw-bold  rounded-3 mt-3 mx-2">
+        <div>الاسم: {{Userdata.name}}</div>
+        <div dir="rtl">الصفة : {{Userdata.roleName}}</div>
+    </div>
+</div>
+
+<div class="container-fluid">
+    <section *ngIf="SectionName==='SubjectClassShare'">
+        <app-add-subject-share></app-add-subject-share>
+    </section>
+    <section *ngIf="SectionName==='Sheets'">
+        <app-sheets></app-sheets>
+    </section>
+    <section *ngIf="SectionName==='TekAbsent'">
+        <app-tek-behavior></app-tek-behavior>
+    </section>
+    <section *ngIf="SectionName==='AllAvarageMonths'">
+        <app-avarage-all-months></app-avarage-all-months>
+    </section>
+    <section *ngIf="SectionName==='AddTeacher'">
+        <app-addteacher></app-addteacher>
+    </section>
+    <section *ngIf="SectionName==='AddScore'">
+        <app-addscore></app-addscore>
+    </section>
+    <section *ngIf="SectionName==='AddClass'">
+        <app-addclass></app-addclass>
+    </section>
+    <section *ngIf="SectionName==='assessments-and-exams'">
+        <app-assessments-and-exams></app-assessments-and-exams>
+    </section>
+    <section *ngIf="SectionName==='monitoring-student-progress'">
+        <app-monitoring-student-progress></app-monitoring-student-progress>
+    </section>
+    <section *ngIf="SectionName==='preparing-exams'">
+        <app-preparing-exams></app-preparing-exams>
+    </section>
+    <section *ngIf="SectionName==='AddSubject'">
+        <app-addsubject></app-addsubject>
+    </section>
+    <section *ngIf="SectionName==='AssignTeacher'">
+        <app-assignteacher></app-assignteacher>
+    </section>
+    <section *ngIf="SectionName==='super-plan'">
+        <app-super-plan></app-super-plan>
+    </section>
+    <section *ngIf="SectionName==='budget'">
+        <app-budget></app-budget>
+    </section>
+    <section *ngIf="SectionName==='agz-w-zyada'">
+        <app-agz-w-zyada></app-agz-w-zyada>
+    </section>
+    <section *ngIf="SectionName==='Exam-Setting'">
+        <app-exam-setting></app-exam-setting>
+    </section>
+    <section *ngIf="SectionName==='DeleteTeacher'">
+        <app-deleteteacher></app-deleteteacher>
+    </section>
+    <section *ngIf="SectionName==='EditTeacher'">
+        <app-editteacher></app-editteacher>
+    </section>
+    <section *ngIf="SectionName==='FinishClassDash'">
+        <app-finish-class-dash></app-finish-class-dash>
+    </section>
+    <section *ngIf="SectionName==='AddExamScore'">
+        <app-addexamscore></app-addexamscore>
+    </section>
+    <section *ngIf="SectionName==='AbsentStudents'">
+        <app-absentstudents></app-absentstudents>
+    </section>
+    <section *ngIf="SectionName==='AbsentShow'">
+        <app-absentstudents-home></app-absentstudents-home>
+    </section>
+    <section *ngIf="SectionName==='MainTDash'">
+        <app-main-tdash></app-main-tdash>
+    </section>
+    <section *ngIf="SectionName==='dailysupervesion'">
+        <app-main-tdash></app-main-tdash>
+    </section>
+    <section *ngIf="SectionName==='AddExamAbsent'">
+        <app-add-exam-absent></app-add-exam-absent>
+    </section>
+    <section *ngIf="SectionName==='monitoring-review-exam'">
+        <app-monitoring-review-exam></app-monitoring-review-exam>
+    </section>
+    <section *ngIf="SectionName==='TeacherReports'">
+        <app-teacher-reports></app-teacher-reports>
+    </section>
+    <section *ngIf="SectionName==='ManegerReports'">
+        <app-maneger-reports></app-maneger-reports>
+    </section>
+    <section *ngIf="SectionName==='AddPA'">
+        <app-add-pa></app-add-pa>
+    </section>
+    <section *ngIf="SectionName==='Profile'">
+        <app-profile></app-profile>
+    </section>
+    <section *ngIf="SectionName==='Behavior5'">
+        <app-behavior5></app-behavior5>
+    </section>
+    <section *ngIf="SectionName==='DeleteStudent'">
+        <app-delete-student></app-delete-student>
+    </section>
+    <section *ngIf="SectionName==='TransferStudent'">
+        <app-transfer-student></app-transfer-student>
+    </section>
+    <section
+        *ngIf="SectionName==='AddStudent' || SectionName==='changeStudent' || SectionName==='typestudent' || SectionName==='mergastudent' || SectionName==='Religion'">
+        <app-add-student [targetSection]="SectionName"></app-add-student>
+    </section>
+    <section *ngIf="SectionName==='FreezeStudent'">
+        <app-freeze-student></app-freeze-student>
+    </section>
+    <section *ngIf="SectionName==='GetStudent'">
+        <app-get-all-student-view></app-get-all-student-view>
+    </section>
+    <section *ngIf="SectionName==='AbsentStudent'">
+        <app-change-student-absent></app-change-student-absent>
+    </section>
+    <section *ngIf="SectionName==='ResetPassword'">
+        <app-reset-password></app-reset-password>
+    </section>
+    <section *ngIf="SectionName==='edit-title'">
+        <app-edit-title></app-edit-title>
+    </section>
+
+
+
+    <section *ngIf="SectionName==='AddAbsentScore'">
+        <app-add-absent-score></app-add-absent-score>
+    </section>
+    <section *ngIf="SectionName==='Inspiction'">
+        <app-inspiction></app-inspiction>
+    </section>
+
+    <section *ngIf="SectionName==='supervisor-pa'">
+        <app-supervisor-pa></app-supervisor-pa>
+    </section>
+    <section *ngIf="SectionName==='ManPower'">
+        <app-man-power></app-man-power>
+    </section>
+    <section *ngIf="SectionName==='AddTeacherSubjects'">
+        <app-add-teacher-subjects></app-add-teacher-subjects>
+    </section>
+
+    <section *ngIf="SectionName==='add-quality-control'">
+        <app-add-quality-control></app-add-quality-control>
+    </section>
+
+    <section *ngIf="SectionName==='ChangeSupervisor'">
+        <app-edit-supervisor></app-edit-supervisor>
+    </section>
+    <section *ngIf="SectionName==='monitoring-review'">
+        <app-monitoring-review> </app-monitoring-review>
+    </section>
+
+    <section *ngIf="SectionName==='grade-review'">
+        <app-grade-review> </app-grade-review>
+    </section>
+
+    <!-- //شئون العاملين -->
+    <section
+        *ngIf="SectionName === 'DirectorAddUser' || SectionName === 'DirectorAddEntity' || SectionName === 'DirectorResetAccount'">
+            <app-directorate-pa></app-directorate-pa>
+    </section>
+    <!-- //شئون الطلاب -->
+    <section *ngIf="SectionName === 'statistics-sa'">
+        <app-directorate-sa></app-directorate-sa>
+    </section>
+    <!-- //التوجيه الفني  -->
+    <section *ngIf="SectionName === 'statistics-tg'">
+        <app-directorate-tg></app-directorate-tg>
+    </section>
+
+
+    <!-- /////////////// الادارة //////////////////////// -->
+    <!-- //شئون العاملين -->
+    <section *ngIf="SectionName === 'move-teacher' ||  SectionName === 'assign-teacher' ||  SectionName === 'add-user' || 
+     SectionName === 'reset-account' ||  SectionName === 'admin-stats' ||  SectionName === 'admin-gap'">
+        <app-administration-pa [targetSection]="SectionName"></app-administration-pa>
+    </section>
+    <!-- شئون الطلاب -->
+    <section *ngIf="SectionName === 'AdminSendStudent' || SectionName === 'AdminReports' || SectionName === 'sa-stats'">
+        <app-administration-sa [targetSection]="SectionName"></app-administration-sa>
+    </section>
+    <!-- مسئول المرحله -->
+    <section *ngIf="SectionName === 'pm-stats' || SectionName === 'pm-gap' || SectionName === 'pm-absent'">
+        <app-administration-pm [targetSection]="SectionName"></app-administration-pm>
+    </section>
+
+</div>

@@ -1,0 +1,42 @@
+<div *ngIf="apierror" class="alert alert-danger p-0 mt-1">
+    <p class="m-0 p-1">{{apierror}}</p>
+</div>
+<div class="row mt-2">
+    <div class="col-md-2 mt-2">
+        <label for="ClassId">فصل</label>
+        <select class="form-control" name="ClassId" [(ngModel)]="ClassId" (change)="GetStudents()">
+            <option *ngFor="let opt of ClassIds" value={{opt.id}}>
+                <div>{{ opt.name }}</div>
+            </option>
+        </select>
+    </div>
+    <div class="col-md-4 mt-2">
+        <label for="StudentId">الطالب</label>
+        <select class="form-control" name="StudentId" [(ngModel)]="StudentId">
+            <option *ngFor="let opt of StudentIds" value={{opt.id}}>{{ opt.name }}</option>
+        </select>
+    </div>
+    <div class="col-md-2 mt-2">
+        <label *ngIf="!Isinterval" for="DateStart">يوم</label>
+        <label *ngIf="Isinterval" for="DateStart">من يوم</label>
+        <input type="date" name="DateStart" class="form-control" [(ngModel)]="DateStart" />
+    </div>
+    <div *ngIf="Isinterval" class="col-md-2 mt-2">
+        <label for="DateEnd">إلى يوم</label>
+        <input type="date" class="form-control" name="DateEnd" placeholder="إختر اليوم" [(ngModel)]="DateEnd" />
+    </div>
+    <div class="col-md-2 mt-2">
+        <br>
+        <label for="interval">مدة <input type="checkbox" class="" name="interval" [(ngModel)]="Isinterval" /></label>
+    </div>
+    <div class="col-md-10 mt-2">
+        <label for="Reason">سبب الغياب</label>
+        <input type="text" class="form-control" name="Reason" [(ngModel)]="Reason" />
+    </div>
+    <div class="col-md-2 mt-2 text-center">
+        <button (click)="SaveAbsent()" class="btn btn-primary ms-auto mt-3">تعديل الغياب</button>
+    </div>
+</div>
+
+
+

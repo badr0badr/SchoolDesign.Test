@@ -1,0 +1,107 @@
+<div *ngIf="apierror" class="alert alert-danger p-0 mt-1">
+    <p class="m-0 p-1">{{apierror}}</p>
+</div>
+
+<div class= "align-item-center row my-4 fw-bold">
+          <div class="my-2">
+            <label for="Classname"> اختر الصف</label>
+            <select name="Classname" id="Classname" class="form-control" (change)="RestTables()" required [(ngModel)]="Classname">
+                <option *ngFor="let opt of ClassNames" value={{opt}}>{{ opt}}</option>
+            </select>
+        </div>
+        <button class="btn btn-primary ms-auto mt-3 d-block" (click)="GetTable()" >عرض</button>
+</div>
+
+<div class="table-responsive" *ngIf="TableView">
+    <table class="table table-bordered text-center table-striped  bordered-5">
+        <thead>
+            <tr>
+                <th class="diagonal-header">
+                    <span class="top-right">المادة</span>
+                    <span class="bottom-left">الفصل</span>
+                </th>
+                <th *ngFor="let Sub of TableView.subjectNames">{{Sub}}</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let Class of TableView.classes">
+                <td>{{Class.classFullId}}</td>
+                <td *ngFor="let subject of Class.subjects">
+                    <a (click)="GetDetails(Class.classId,subject.subjectId)"><div>
+                        {{subject.persent}}%
+                    </div>
+                    <div>
+                        {{subject.weekName}}
+                    </div></a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="table-responsive" *ngIf="TableDetailsView">
+    <table class="table table-bordered text-center table-striped  bordered-5">
+        <thead>
+            <tr>
+                <th>اسم الطالب</th>
+                        <ng-container *ngIf="TableDetailsView.level===1">
+                        <th>كراس اداء صفى</th>
+                        <th>>كراس الواجب</th>
+                        <th>>كراس النشاط</th>
+                        <th>تقييم أسبوعى</th>
+                        <th>مهام شفهية </th>
+                        <th>مهام مهارية</th>
+                        <th>حضور و مواظبة</th>
+                    </ng-container>
+                    <ng-container *ngIf="TableDetailsView.level===2">
+                        <th>كراس الواجب</th>
+                        <th>كراس النشاط</th>
+                        <th>تقييم أسبوعى</th>
+                        <th>المهام الأدائية</th>
+                        <th>المواظبة و السلوك</th>
+                    </ng-container>
+                    <ng-container *ngIf="TableDetailsView.level===3">
+                        <th>تقييم أسبوعى</th>
+                        <th>الواجبات المنزلية</th>
+                        <th>المواظبة و السلوك</th>
+                    </ng-container>
+                    <ng-container *ngIf="TableDetailsView.level===4">
+                        <th>تقييم أسبوعى</th>
+                        <th>الواجبات المنزلية</th>
+                    </ng-container>
+                <th>الإجمالي</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let Student of TableDetailsView.students">
+                    <td>{{Student.studentName}}</td>
+                    <ng-container *ngIf="TableDetailsView.level===1">
+                        <td>{{ Student.classwork }}%</td>
+                        <td>{{ Student.homework }}%</td>
+                        <td>{{ Student.activity }}%</td>
+                        <td>{{ Student.review }}%</td>
+                        <td>{{ Student.oral }}%</td>
+                        <td>{{ Student.missions }}%</td>
+                        <td>{{ Student.behavior }}%</td>
+                    </ng-container>
+                    <ng-container *ngIf="TableDetailsView.level===2">
+                        <td>{{ Student.homework }}%</td>
+                        <td>{{ Student.activity }}%</td>
+                        <td>{{ Student.review }}%</td>
+                        <td>{{ Student.missions }}%</td>
+                        <td>{{ Student.behavior }}%</td>
+                    </ng-container>
+                    <ng-container *ngIf="TableDetailsView.level===3">
+                        <td>{{ Student.review }}%</td>
+                        <td>{{ Student.homework }}%</td>
+                        <td>{{ Student.behavior }}%</td>
+                    </ng-container>
+                    <ng-container *ngIf="TableDetailsView.level===4">
+                        <td>{{ Student.review }}%</td>
+                        <td>{{ Student.homework }}%</td>
+                    </ng-container>
+                    <td>{{Student.total}}%</td>
+                </tr>
+        </tbody>
+    </table>
+</div>

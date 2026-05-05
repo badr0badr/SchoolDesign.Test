@@ -1,0 +1,159 @@
+<!-- شئون عاملين -->
+<div class="container my-5 text-bold" dir="rtl">
+<!-- اضافة مستخدم جديد -->
+    <div *ngIf="SectionName === 'DirectorAddUser'">
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-primary text-white text-center">إضافة مستخدم جديد</div>
+            <div class="card-body">
+                <form class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">الاسم</label>
+                        <input type="text" class="form-control">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">الوظيفة</label>
+                        <select class="form-select">
+                            <option selected disabled>اختر...</option>
+                            <option>مدير</option>
+                            <option>شئون عاملين</option>
+                        </select>
+                    </div>
+                    <div class="col-12 text-center"><button type="submit" class="btn btn-success px-5 rounded-pill">إضافة</button></div>
+                </form>
+            </div>
+        </div>
+
+        <table class="table table-bordered text-center shadow-sm">
+            <thead class="table-dark"><tr><th>الاسم</th><th>الوظيفة</th><th>حذف</th></tr></thead>
+            <tbody><tr><td>محمد حسين</td><td>شئون عاملين</td><td><button class="btn btn-danger btn-sm">حذف</button></td></tr></tbody>
+        </table>
+    </div>
+<!-- اضافه جهه جديده  -->
+    <div *ngIf="SectionName === 'DirectorAddEntity'">
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-primary text-white text-center">إضافة جهة جديدة</div>
+            <div class="card-body">
+                <form class="row g-3">
+                    <div class="col-md-6"><label class="form-label">الإدارة</label><input type="text" class="form-control"></div>
+                    <div class="col-md-6"><label class="form-label">المشرف</label><input type="text" class="form-control"></div>
+                    <div class="col-12 text-center"><button type="submit" class="btn btn-success px-5 rounded-pill">إضافة</button></div>
+                </form>
+            </div>
+        </div>
+        <table class="table table-bordered text-center shadow-sm">
+            <thead class="table-dark"><tr><th>الإدارة</th><th>المشرف</th><th>حذف</th></tr></thead>
+            <tbody><tr><td>إدارة سرس الليان</td><td>أ/ محمد حسين</td><td><button class="btn btn-danger btn-sm">حذف</button></td></tr></tbody>
+        </table>
+    </div>
+<!-- اعاده تعيين الحساب -->
+    <div *ngIf="SectionName === 'DirectorResetAccount'">
+        <div class="card shadow-sm border-0 mb-4 border-danger">
+            <div class="card-header bg-primary text-white text-center fw-bold">إعادة تعيين الحساب</div>
+            <div class="card-body p-4">
+                <form class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">  اسم المستخدم</label>
+                        <select class="form-select"><option>محمد حسين</option></select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label"> اختر اللون المفضل </label>
+                        <select class="form-select">
+                            <option>🔴 أحمر</option><option>🔵 أزرق</option><option>🟢 أخضر</option>
+                        </select>
+                    </div>
+                    <div class="col-12 text-center mt-4"><button class="btn btn-danger px-5 rounded-pill shadow">  إعادة تعيين الحساب</button></div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<!-- //تبع التنسيق العجز والزياده///////////////////////////////////////////// -->
+<div class="container my-4" dir="rtl">
+
+  <div class="text-center mb-4">
+    <h3 class="fw-bold text-dark">بيان العجز والزيادة للمعلمين بإدارة (................)</h3>
+  </div>
+
+  <div class="row mb-4 justify-content-center">
+    <div class="col-md-5">
+      <select class="form-select border-primary shadow-sm text-center fw-bold" [(ngModel)]="selectedStage">
+        <option value="">--- اختر المرحلة التعليمية ---</option>
+        <option value="الابتدائية">المرحلة الابتدائية</option>
+        <option value="الإعدادية">المرحلة الإعدادية</option>
+        <option value="الثانوية">المرحلة الثانوية</option>
+      </select>
+    </div>
+  </div>
+
+  <div *ngIf="selectedStage !== ''" class="animate__animated animate__fadeIn">
+    
+    <div class="text-center mb-3">
+        <h5 class="text-secondary fw-bold">
+            بيان العجز والزيادة للمعلمين بالمرحلة ({{selectedStage}}) بإدارة (............) التعليمية
+        </h5>
+    </div>
+
+    <div class="card shadow-sm border-0 mb-5">
+      <div class="table-responsive">
+        <table class="table table-bordered align-middle text-center mb-0">
+          <thead class="table-dark">
+            <tr>
+              <th>المادة</th>
+              <th>عدد الحصص المطلوب</th>
+              <th>عدد الحصص الفعلي</th>
+              <th>العجز / الزيادة</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr [ngClass]="getRowClass(0)">
+              <td><a href="javascript:void(0)" (click)="toggleSubject('اللغة العربية')" class="text-dark fw-bold">اللغة العربية</a></td>
+              <td>500</td><td>500</td><td>0</td>
+            </tr>
+            <tr [ngClass]="getRowClass(20)">
+              <td><a href="javascript:void(0)" (click)="toggleSubject('العلوم')" class="text-dark fw-bold text-decoration-none">العلوم</a></td>
+              <td>300</td><td>320</td><td>+20</td>
+            </tr>
+            <tr [ngClass]="getRowClass(-15)">
+              <td><a href="javascript:void(0)" (click)="toggleSubject('الرياضيات')" class="text-dark fw-bold text-decoration-none">الرياضيات</a></td>
+              <td>400</td><td>385</td><td>-15</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div *ngIf="selectedSubject !== ''" class="card shadow-sm border-primary animate__animated animate__slideInUp">
+      <div class="card-header bg-primary text-white py-2 d-flex justify-content-between align-items-center">
+        <h6 class="mb-0 mx-auto text-white">
+            بيان العجز والزيادة للمعلمين لمادة ({{selectedSubject}}) بالمرحلة ({{selectedStage}}) بإدارة (..............)
+        </h6>
+        <button class="btn-close btn-close-white shadow-none" (click)="selectedSubject = ''"></button>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-bordered text-center align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>اسم المدرسة</th>
+              <th>عدد الحصص المطلوب</th>
+              <th>الحصص المشغولة</th>
+              <th>العجز / الزيادة</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>مدرسة الحديثة الابتدائية</td>
+              <td>80</td>
+              <td>70</td>
+              <td class="text-danger fw-bold">-10</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,210 @@
+<div class="row my-4 ">
+    <div class="col-md-3"></div>
+    <div class="col-md-6">
+        <h1 class="text-center">إضافة معلم</h1>
+        <div *ngIf="apierror" class="alert alert-danger p-0 mt-1">
+            <p class="m-0 p-1">{{apierror}}</p>
+        </div>
+        <form [formGroup]="addteacherform" (ngSubmit)="addteacher(addteacherform)">
+            <div class="my-2">
+                <label for="name">اسم المعلم</label>
+                <input formControlName="name" type="text" id="name" name="name" class="form-control" maxlength="400">
+                <div *ngIf="addteacherform.get('name')?.touched && addteacherform.get('name')?.errors"
+                    class="alert alert-danger p-0 mt-1">
+                    <p class="m-0 p-1" *ngIf="addteacherform.get('name')?.errors?.['required']">اسم المعلم مطلوب
+                    </p>
+                    <p class="m-0 p-1" *ngIf="addteacherform.get('name')?.errors?.['maxlength']">اسم المعلم يجب أن يكون
+                        أقل من 400 حرف</p>
+                    <p class="m-0 p-1" *ngIf="addteacherform.get('name')?.errors?.['minlength']">اسم المعلم يجب أن يكون
+                        أكثر من 3 أحرف</p>
+                </div>
+            </div>
+            <div class="my-2">
+                <label for="roleId">الوظيفة</label>
+                <select name="roleId" id="roleId" class="form-control" required formControlName="roleId"
+                    (change)="cheakActivation()">
+                    <option disabled selected value=''>الوظيفة</option>
+                    <option *ngFor="let opt of Roles" value={{opt.id}}>{{ opt.name }}</option>
+                </select>
+                <div *ngIf="addteacherform.get('roleId')?.touched && addteacherform.get('roleId')?.errors"
+                    class="alert alert-danger p-0 mt-1">
+                    <p class="m-0 p-1" *ngIf="addteacherform.get('roleId')?.errors?.['required']">الوظيفة مطلوبة</p>
+                </div>
+            </div>
+            <div class="my-2"
+                *ngIf="addteacherform.value.roleId=='Teacher'||addteacherform.value.roleId=='TeacherSuper'">
+                <label for="TitleId">الوظيفة المسكن عليها</label>
+                <select name="TitleId" id="TitleId" class="form-control" required formControlName="TitleId">
+                    <option disabled selected value=0>الوظيفة المسكن عليها</option>
+                    <option *ngFor="let opt of Titles" value={{opt.id}}>{{ opt.title }}</option>
+                </select>
+                <div *ngIf="addteacherform.get('TitleId')?.touched && addteacherform.get('TitleId')?.errors"
+                    class="alert alert-danger p-0 mt-1">
+                    <p class="m-0 p-1" *ngIf="addteacherform.get('TitleId')?.errors?.['required']">الوظيفة المسكن عليها
+                        مطلوب</p>
+                </div>
+            </div>
+            <div class="my-2"
+                *ngIf="addteacherform.value.roleId=='Teacher'||addteacherform.value.roleId=='TeacherSuper'">
+                <label for="subjectId">المادة الدراسية</label>
+                <select name="subjectId" id="subjectId" class="form-control" required (change)="cheakActivation()"
+                    formControlName="subjectId">
+                    <option disabled selected value=0>المادة الدراسية</option>
+                    <option *ngFor="let opt of subjects" value={{opt.id}}>{{ opt.name }}</option>
+                </select>
+                <div *ngIf="addteacherform.get('subjectId')?.touched && addteacherform.get('subjectId')?.errors"
+                    class="alert alert-danger p-0 mt-1">
+                    <p class="m-0 p-1" *ngIf="addteacherform.get('subjectId')?.errors?.['required']">المادة الدراسية
+                        مطلوبة</p>
+                </div>
+            </div>
+            <div class="my-2"
+                *ngIf="addteacherform.value.roleId=='Teacher'||addteacherform.value.roleId=='TeacherSuper'">
+                <label for="Grade">المرحلة الدراسية</label>
+                <select name="Grade" id="Grade" class="form-control" required (change)="cheakActivation()"
+                    formControlName="Grade">
+                    <option disabled selected value=0>اختر المرحلة الدراسية</option>
+                    <option value="الإبتدائى">الإبتدائى</option>
+                    <option value="الإعدادى">الإعدادى</option>
+                    <option value="الثانوى">الثانوى</option>
+                </select>
+                <div *ngIf="addteacherform.get('Grade')?.touched && addteacherform.get('Grade')?.errors"
+                    class="alert alert-danger p-0 mt-1">
+                    <p class="m-0 p-1" *ngIf="addteacherform.get('Grade')?.errors?.['required']">المرحلة الدراسية مطلوبة
+                    </p>
+                </div>
+            </div>
+            <button [disabled]="IsActive==false" class="btn btn-primary ms-auto mt-3 d-block">
+                <span>إضافة</span>
+            </button>
+        </form>
+    </div>
+    <div class="col-md-3"></div>
+</div>
+<div *ngIf="Teachers.length>0">
+    <table class="table table-bordered table-striped text-center">
+        <thead>
+            <tr>
+                <th>الاسم</th>
+                <th>الوظيفة</th>
+                <th>حذف</th>
+                <!-- <th>تعديل</th> -->
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let Teacher of Teachers">
+                <td>{{Teacher.name}}</td>
+                <td>{{Teacher.role}}</td>
+                <td><button (click)="ViewAlert(Teacher.id)" class="btn btn-danger">حذف</button></td>
+                <!-- <td><button  class="btn btn-warning">تعديل</button></td> -->
+
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div *ngIf="VAlert"
+    class="ViewAlert position-fixed z-3 top-0 bottom-0 start-0 end-0 d-flex justify-content-center align-items-center">
+    <div class="bg-white p-5 rounded">
+        <div class="text-center my-4">
+            <h2>هل تريد تأكيد الحذف</h2>
+            <h2>سيتم حذف البيانات المرتبطة أيضًا</h2>
+            <h2>سوف يتم حذف اي تكليف</h2>
+        </div>
+        <div class="d-flex justify-content-between my-3">
+            <button (click)="ConfirmDelete()" class="btn btn-primary">تأكيد </button>
+            <button (click)="ViewAlert(0)" class="btn btn-primary">إلغاء</button>
+        </div>
+    </div>
+</div>
+
+<div hidden class="container mt-4" dir="rtl">
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped table-hover text-center align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>م</th>
+                    <th>اسم المعلم</th>
+                    <th>المادة</th>
+                    <th>الوظيفة</th>
+                    <th>تاريخ استلام الوظيفة</th>
+                    <th>الإجراءات</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>{{ 'اسم المعلم' }}</td>
+                    <td>{{ 'المادة ' }}</td>
+                    <td>{{ ' الوظيفي' }}</td>
+                    <td>{{ '1/1/199' }}</td>
+                    <td>
+                        <!-- <button class="btn btn-warning btn-sm me-2">تعديل</button> -->
+                        <button class="btn btn-danger btn-sm">حذف</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+
+
+<!-- EditTeacher form -->
+     <div hidden class="col-md-6" *ngIf="EditTeacher">
+        <h1 class="text-center">تعديل معلم</h1>
+        <div *ngIf="apierror" class="alert alert-danger p-0 mt-1">
+            <p class="m-0 p-1">{{apierror}}</p>
+        </div>
+        <form [formGroup]="addteacherform" (ngSubmit)="addteacher(addteacherform)">
+            <div class="my-2">
+                <label for="name">اسم المعلم</label>
+                <input formControlName="name" type="text" id="name" name="name" class="form-control" maxlength="400">
+         
+            </div>
+            <div class="my-2">
+                <label for="roleId">الوظيفة</label>
+                <select name="roleId" id="roleId" class="form-control" required formControlName="roleId"
+                    (change)="cheakActivation()">
+                    <option disabled selected value=''>الوظيفة</option>
+                    <option *ngFor="let opt of Roles" value={{opt.id}}>{{ opt.name }}</option>
+                </select>
+            
+            </div>
+            <div class="my-2"
+                *ngIf="addteacherform.value.roleId=='Teacher'||addteacherform.value.roleId=='TeacherSuper'">
+                <label for="TitleId">الوظيفة المسكن عليها</label>
+                <select name="TitleId" id="TitleId" class="form-control" required formControlName="TitleId">
+                    <option disabled selected value=0>الوظيفة المسكن عليها</option>
+                    <option *ngFor="let opt of Titles" value={{opt.id}}>{{ opt.title }}</option>
+                </select>
+      
+            </div>
+            <div class="my-2"
+                *ngIf="addteacherform.value.roleId=='Teacher'||addteacherform.value.roleId=='TeacherSuper'">
+                <label for="subjectId">المادة الدراسية</label>
+                <select name="subjectId" id="subjectId" class="form-control" required (change)="cheakActivation()"
+                    formControlName="subjectId">
+                    <option disabled selected value=0>المادة الدراسية</option>
+                    <option *ngFor="let opt of subjects" value={{opt.id}}>{{ opt.name }}</option>
+                </select>
+           
+            </div>
+            <div class="my-2"
+                *ngIf="addteacherform.value.roleId=='Teacher'||addteacherform.value.roleId=='TeacherSuper'">
+                <label for="Grade">المرحلة الدراسية</label>
+                <select name="Grade" id="Grade" class="form-control" required (change)="cheakActivation()"
+                    formControlName="Grade">
+                    <option disabled selected value=0>اختر المرحلة الدراسية</option>
+                    <option value="الإبتدائى">الإبتدائى</option>
+                    <option value="الإعدادى">الإعدادى</option>
+                    <option value="الثانوى">الثانوى</option>
+                </select>
+          
+            </div>
+            <button [disabled]="IsActive==false" class="btn btn-primary ms-auto mt-3 d-block">
+                <span>تعديل</span>
+            </button>
+        </form>
+    </div>

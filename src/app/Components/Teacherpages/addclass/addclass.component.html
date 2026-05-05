@@ -1,0 +1,75 @@
+<div class="row my-4 ">
+    <div class="col-md-3"></div>
+    <div class="col-md-6">
+        <h3 class="text-center">إضافة فصل</h3>
+        <div *ngIf="apierror" class="alert alert-danger p-0 mt-1">
+            <p class="m-0 p-1">{{apierror}}</p>
+        </div>
+        <form [formGroup]="addclassform" (ngSubmit)="addclass(addclassform)">
+            <div class="my-2">
+                <label for="GradId">المرحلة</label>
+                <select name="GradId" id="GradId" class="form-control" required formControlName="GradId">
+                    <option *ngFor="let opt of Grads" value={{opt}}>{{ opt }}</option>
+                </select>
+                <div *ngIf="addclassform.get('GradId')?.touched && addclassform.get('GradId')?.errors"
+                    class="alert alert-danger p-0 mt-1">
+                    <p class="m-0 p-1" *ngIf="addclassform.get('GradId')?.errors?.['required']">المرحلة مطلوبة</p>
+                </div>
+            </div>
+            <div class="my-2">
+                <label for="ClassId">الصف</label>
+                <select name="ClassId" id="ClassId" class="form-control" required formControlName="ClassId">
+                    <option *ngFor="let opt of Class" value={{opt}}>{{ opt}}</option>
+                </select>
+                <div *ngIf="addclassform.get('ClassId')?.touched && addclassform.get('ClassId')?.errors"
+                    class="alert alert-danger p-0 mt-1">
+                    <p class="m-0 p-1" *ngIf="addclassform.get('ClassId')?.errors?.['required']">الصف مطلوب</p>
+                </div>
+            </div>
+            <div class="my-2">
+                <label for="ClassNumber">رقم الفصل</label>
+                <input formControlName="ClassNumber" type="number" id="ClassNumber" name="ClassNumber" class="form-control" maxlength="2">
+                <div *ngIf="addclassform.get('ClassNumber')?.touched && addclassform.get('ClassNumber')?.errors"
+                    class="alert alert-danger p-0 mt-1">
+                    <p class="m-0 p-1" *ngIf="addclassform.get('ClassNumber')?.errors?.['required']">رقم الفصل مطلوب</p>
+                    <p class="m-0 p-1" *ngIf="addclassform.get('ClassNumber')?.errors?.['min']">رقم الفصل لا يجب ان يكون اقل من 1 </p>
+                </div>
+            </div>
+            <button [disabled]="addclassform.invalid" class="btn btn-primary ms-auto mt-3 d-block">
+                <span>إضافة</span>
+            </button>
+        </form>
+    </div>
+</div>
+<div *ngIf="ClassIds.length>0">
+    <table class="table table-bordered table-striped text-center">
+        <thead>
+            <tr>
+                <th> اسم الفصل </th>
+                <th>حذف</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let classId of ClassIds">
+                <td>{{classId.name}}</td>
+                <td><button (click)="ViewAlert(classId.id)" class="btn btn-danger">حذف</button></td>
+            </tr>
+        </tbody>    
+    </table>
+</div>
+
+<div *ngIf="VAlert"
+    class="ViewAlert position-fixed z-3 top-0 bottom-0 start-0 end-0 d-flex justify-content-center align-items-center">
+    <div class="bg-white p-5 rounded">
+        <div class="text-center my-4">
+            <h2>هل تريد تأكيد حذف الفصل : {{DeleteClassid}}</h2>
+            <h2>سيتم حذف البيانات المرتبطة أيضًا</h2>
+            <h2>سوف يتم حذف الطلاب الموجودين في الفصل مما سوف يؤدي الي حذف جميع درجاتهم و غيابهم</h2>
+            <h2>إذا تم الحذف فلا يمكن التراجع عن هذا الإجراء</h2>
+        </div>
+        <div class="d-flex justify-content-between my-3">
+            <button (click)="ConfirmDelete()" class="btn btn-primary">تأكيد </button>
+            <button (click)="ViewAlert(0)" class="btn btn-primary">إلغاء</button>
+        </div>
+    </div>
+</div>

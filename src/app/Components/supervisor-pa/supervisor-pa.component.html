@@ -1,0 +1,106 @@
+<div *ngIf="apierror" class="alert alert-danger p-0 mt-1">
+  <p class="m-0 p-1">{{apierror}}</p>
+</div>
+<div class="container mt-4" dir="rtl">
+  <div class="card shadow-sm border-0 mb-4">
+    <div class="card-body bg-light rounded">
+      <div class="d-flex justify-content-center gap-5">
+        <div class="form-check fw-bold">
+          <input class="form-check-input" type="radio" name="supervisionType" id="general"
+            (change)="ChangesupervisionType('general')">
+          <label class="form-check-label" for="general">الإشراف العام</label>
+        </div>
+        <div class="form-check fw-bold">
+          <input class="form-check-input" type="radio" name="supervisionType" id="daily"
+            (change)="ChangesupervisionType('daily')">
+          <label class="form-check-label" for="daily">الإشراف اليومي</label>
+        </div>
+      </div>
+    </div>
+  </div>  
+  <div class="card shadow-sm mb-4" *ngIf="supervisionType">
+    <div class="card-header bg-primary text-white align-items-center">
+      <h6 class="mb-0">
+        إضافة بيانات {{ supervisionType === 'daily' ? 'الإشراف اليومي' : 'الإشراف العام' }}
+      </h6>
+    </div>
+    <div class="card-body">
+      <div class="row g-3 align-items-end">
+        <div class="col-md-3">
+          <label class="form-label fw-bold">المشرف</label>
+          <select class="form-select" [(ngModel)]="TeacherId">
+            <option selected disabled value="">اختر المشرف...</option>
+            <option *ngFor="let opt of Teashers" value={{opt.id}}>{{ opt.name }}</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label fw-bold">اليوم</label>
+          <select class="form-select" [(ngModel)]="Day">
+            <option selected disabled value=""> -- اختر اليوم-- </option>
+            <option value="Saturday">السبت</option>
+            <option value="Sunday">الأحد</option>
+            <option value="Monday">الإثنين</option>
+            <option value="Tuesday">الثلاثاء</option>
+            <option value="Wednesday">الأربعاء</option>
+            <option value="Thursday">الخميس</option>
+          </select>
+        </div>
+        <div class="col-md-3" *ngIf="supervisionType === 'daily'">
+          <label class="form-label fw-bold text-primary">الفصل</label>
+          <select class="form-select border-primary" [(ngModel)]="ClassId">
+            <option selected disabled value="">اختر الفصل...</option>
+            <option *ngFor="let opt of Classes" value={{opt.id}}>{{ opt.name }}</option>
+          </select>
+        </div>
+
+        <div [className]="supervisionType === 'daily' ? 'col-md-3' : 'col-md-6 text-start'">
+          <button class="btn btn-success fw-bold px-4"  (click)="ModifyData()" [class.w-100]="supervisionType === 'daily'">
+            إضافة <i class="fas fa-plus me-1"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="table-responsive" *ngIf="supervisionType === 'daily'">
+    <table class="table table-bordered table-hover shadow-sm text-center">
+      <thead class="table-dark">
+        <tr>
+          <th>الفصل</th>
+          <th>السبت</th>
+          <th>الأحد</th>
+          <th>الإثنين</th>
+          <th>الثلاثاء</th>
+          <th>الأربعاء</th>
+          <th>الخميس</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let sup of DailySuper">
+          <td>{{sup.classId}}</td>
+          <td>{{sup.day1}}</td>
+          <td>{{sup.day2}}</td>
+          <td>{{sup.day3}}</td>
+          <td>{{sup.day4}}</td>
+          <td>{{sup.day5}}</td>
+          <td>{{sup.day6}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="table-responsive" *ngIf="supervisionType !== 'daily'">
+    <table class="table table-bordered table-hover shadow-sm text-center">
+      <thead class="table-dark">
+        <tr>
+          <th>المشرف</th>
+          <th>اليوم</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let sup of GeneralSuper">
+          <td>{{sup.id}}</td>
+          <td>{{sup.name}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

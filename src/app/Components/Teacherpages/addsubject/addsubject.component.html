@@ -1,0 +1,57 @@
+<div class="row my-4 ">
+    <div class="col-md-3"></div>
+    <div class="col-md-6">
+        <h3 class="text-center">إضافة مادة</h3>
+        <div *ngIf="apierror" class="alert alert-danger p-0 mt-1">
+            <p class="m-0 p-1">{{apierror}}</p>
+        </div>
+        <form [formGroup]="addsubjectform" (ngSubmit)="addsubject(addsubjectform)">
+            <div class="my-2">
+                <label for="name">اسم المادة</label>
+                <input formControlName="name" type="text" id="name" name="name" class="form-control" maxlength="400">
+                <div *ngIf="addsubjectform.get('name')?.touched && addsubjectform.get('name')?.errors"
+                    class="alert alert-danger p-0 mt-1">
+                    <p class="m-0 p-1" *ngIf="addsubjectform.get('name')?.errors?.['required']">اسم المادة مطلوب</p>
+                    <p class="m-0 p-1" *ngIf="addsubjectform.get('name')?.errors?.['maxlength']">اسم المادة يجب أن يكون أقل من 400 حرف</p>
+                    <p class="m-0 p-1" *ngIf="addsubjectform.get('name')?.errors?.['minlength']">اسم المادة يجب أن يكون أكثر من 3 أحرف</p>
+                </div>
+            </div>
+            <button [disabled]="addsubjectform.invalid" class="btn btn-primary ms-auto mt-3 d-block">
+                <span>إضافة</span>
+            </button>
+        </form>
+    </div>
+    <div class="col-md-3"></div>
+</div>
+<div *ngIf="SubjectIds.length>0">
+    <table class="table table-bordered table-striped text-center">
+        <thead>
+            <tr>
+                <th>اسم المادة</th>
+                <!-- <th>حذف</th> -->
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let SubjectId of SubjectIds">
+                <td>{{SubjectId.name}}</td>
+                <!-- <td><button (click)="ViewAlert(SubjectId.id)" class="btn btn-danger">حذف</button></td> -->
+            </tr>
+        </tbody>    
+    </table>
+</div>
+
+<div *ngIf="VAlert"
+    class="ViewAlert position-fixed z-3 top-0 bottom-0 start-0 end-0 d-flex justify-content-center align-items-center">
+    <div class="bg-white p-5 rounded">
+        <div class="text-center my-4">
+            <h2>هل تريد تأكيد حذف المادة : {{DeleteSubjectid}}</h2>
+            <h2>سيؤدي هذا إلى حذف البيانات ذات الصلة أيضًا</h2>
+            <h2>سوف يتم حذف جميع درجات المسجلة لهذه المادة لكل الطلاب</h2>
+            <h2>إذا تم الحذف فلا يمكن التراجع عن هذا الإجراء</h2>
+        </div>
+        <div class="d-flex justify-content-between my-3">
+            <button (click)="ConfirmDelete()" class="btn btn-primary">تأكيد الحذف</button>
+            <button (click)="ViewAlert(0)" class="btn btn-primary">إلغاء</button>
+        </div>
+    </div>
+</div>

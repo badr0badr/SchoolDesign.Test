@@ -1,0 +1,19 @@
+<div *ngIf="apierror" class="alert alert-danger p-0 mt-1">
+    <p class="m-0 p-1">{{apierror}}</p>
+</div>
+<div class="table-responsive" *ngIf="Teachers.length>0">
+    <table class="table table-bordered table-striped text-center">
+        <thead>
+            <tr>
+                <th>الاسم</th>
+                <th>الوظيفة</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let Teacher of Teachers">
+                <td>{{Teacher.name}}</td>
+                <td>{{Teacher.role}}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,171 @@
+    <div class="container-fluid my-4" dir="rtl">
+    <div *ngIf="targetSection === 'sa-stats'">
+        <div class="row mb-4 justify-content-center">
+            <div class="col-md-5">
+                <label class="form-label fw-bold text-primary">اختر نوع الإحصائية</label>
+                <select class="form-select border-primary shadow-sm text-center" [(ngModel)]="selectedReport"
+                    (change)="resetSelection()">
+                    <option value="" disabled>--- اختر من هنا ---</option>
+                    <option value="census">حصر الطلبة</option>
+                    <option value="success">نسب النجاح</option>
+                </select>
+            </div>
+        </div>
+        <div *ngIf="selectedReport !== '' && selectedStage === ''" class="animate__animated animate__fadeIn">
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-dark text-white text-center py-2">
+                    <h5 class="mb-0 text-white" *ngIf="selectedReport === 'census'">بيان حصر الطلبة بالمراحل</h5>
+                    <h5 class="mb-0 text-white" *ngIf="selectedReport === 'success'">بيان نسب النجاح بالمراحل</h5>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-bordered align-middle text-center mb-0">
+                        <thead class="table-light text-dark">
+                            <tr>
+                                <th>المرحلة التعليمية</th>
+                                <th>الإجراء</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let stage of stagesData">
+                                <td class="fw-bold">{{stage.name}}</td>
+                                <td>
+                                    <button class="btn btn-outline-primary btn-sm" (click)="selectStage(stage.name)">
+                                        عرض التفاصيل
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div *ngIf="selectedStage !== '' && selectedSchool === ''" class="animate__animated animate__fadeIn">
+            <div class="card shadow-sm border-info mb-4">
+                <div class="card-header bg-info text-white py-2 d-flex justify-content-between">
+                    <button class="btn btn-sm btn-light" (click)="selectedStage = ''">رجوع للمراحل</button>
+                    <h6 class="mb-0">مدارس المرحلة ({{selectedStage}})</h6>
+                    <span></span>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover table-bordered text-center mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>اسم المدرسة</th>
+                                <th>عرض</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let school of schoolsList">
+                                <td class="fw-bold">{{school.name}}</td>
+                                <td>
+                                    <button class="btn btn-primary btn-sm" (click)="selectSchool(school.name)">اختيار
+                                        المدرسة</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div *ngIf="selectedSchool !== ''" class="animate__animated animate__fadeIn">
+
+            <div class="d-flex justify-content-between mb-2">
+                <button class="btn btn-sm btn-secondary" (click)="selectedSchool = ''">رجوع للمدارس</button>
+                <h5 class="text-primary">مدرسة: {{selectedSchool}}</h5>
+            </div>
+            <div *ngIf="selectedReport === 'census'">
+                <div class="card shadow-sm border-primary">
+                    <div class="card-header bg-primary text-white py-2 text-center">
+                        <h6 class="mb-0 text-white">بيان أعداد الصفوف</h6>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-sm table-bordered text-center mb-0">
+                            <thead class="table-light text-dark">
+                                <tr>
+                                    <th rowspan="2">الصف</th>
+                                    <th colspan="3">الحالة</th>
+                                    <th rowspan="2" class="table-primary text-dark">الاجمالي</th>
+                                    <th colspan="2">النوع</th>
+                                    <th colspan="2">الديانة</th>
+                                </tr>
+                                <tr>
+                                    <th>مستجد</th>
+                                    <th>باقي</th>
+                                    <th>مجمد</th>
+                                    <th>ذكر</th>
+                                    <th>أنثى</th>
+                                    <th>مسلم</th>
+                                    <th>مسيحي</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let grade of gradesData">
+                                    <td class="fw-bold">{{grade.name}}</td>
+                                    <td>{{grade.new}}</td>
+                                    <td>{{grade.old}}</td>
+                                    <td>{{grade.frozen}}</td>
+                                    <td class="table-primary fw-bold text-dark">{{grade.total}}</td>
+                                    <td>{{grade.male}}</td>
+                                    <td>{{grade.female}}</td>
+                                    <td>{{grade.muslim}}</td>
+                                    <td>{{grade.christian}}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div *ngIf="selectedReport === 'success'">
+                <div class="card shadow-sm border-0 mb-3 text-nowrap">
+                    <div class="card-header bg-success text-white py-2 fw-bold text-center">نتائج مدرسة
+                        {{selectedSchool}}</div>
+                    <table class="table table-bordered table-sm text-center align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>الصف</th>
+                                <th>المادة</th>
+                                <th class="bg-light">النسبة</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let res of successData">
+                                <td class="fw-bold bg-light">{{res.grade}}</td>
+                                <td>{{res.subject}}</td>
+                                <td class="fw-bold text-success">{{res.percent}}%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <!-- نقل طالب -->
+    <div *ngIf="targetSection === 'AdminSendStudent'">
+        <h5 class="text-center mb-3">طلبات نقل الطلاب</h5>
+        <div class="table-responsive">
+            <table class="table table-bordered text-center align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>اسم الطالب</th>
+                        <th>الصف </th>
+                        <th>من مدرسة</th>
+                        <th>إلى مدرسة</th>
+                        <th>الإجراء</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let student of studentTransfers">
+                        <td>{{student.name}} احمد محمد </td>
+                        <td>{{student.fromSchool}}</td>
+                        <td>{{student.toSchool}}</td>
+                        <td>
+                            <button class="btn btn-success btn-sm me-1">✔</button>
+                            <button class="btn btn-danger btn-sm">✖</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    </div>

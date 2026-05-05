@@ -1,0 +1,55 @@
+<div *ngIf="isloading"
+    class="loadingscreen position-fixed z-3 top-0 bottom-0 start-0 end-0 bg-white d-flex justify-content-center align-items-center">
+    <span class="loader"></span>
+</div>
+
+<div class="page-bg">
+    <img src="../../../../assets/Mlogo.png" alt="">
+</div>
+
+<div class="row my-4 ">
+    <div class="position-fixed top-0 bottom-0 start-0 end-0">
+        <div class="d-flex justify-content-center align-items-center w-100 h-100">
+            <form [formGroup]="loginform" (ngSubmit)="submitlogin(loginform)" class="box">
+                <div *ngIf="apierror" class="alert alert-danger p-0 mt-1">
+                <p class="m-0 p-1">{{apierror}}</p>
+            </div>
+                <h3 class="text-center text-warning mb-5">يجب تعديل كلمة المرور الخاصه بك</h3>
+                <div class="my-2">
+                    <h4> <label for="password">كلمة المرور</label></h4>
+                    <input formControlName="password" type="password" id="password" name="password" class="form-control"
+                        required>
+                    <div class="alert alert-danger p-0 mt-1"
+                        *ngIf="loginform.get('password')?.touched && loginform.get('password')?.errors">
+                        <p class="m-0 p-1" *ngIf="loginform.get('password')?.errors?.['required']"> كلمة المرور مطلوبة</p>
+                        <p class="m-0 p-1" *ngIf="loginform.get('password')?.errors?.['minlength']">كلمة المرور لا تقل عن 6 احرف</p>
+                    </div>
+                </div>
+                <div class="my-2">
+                    <h4> <label for="rePassword">تأكيد كلمة المرور</label></h4>
+                    <input formControlName="rePassword" type="password" id="rePassword" name="rePassword" class="form-control"
+                        required>
+                    <div class="alert alert-danger p-0 mt-1"
+                        *ngIf="loginform.get('rePassword')?.touched && loginform.get('rePassword')?.errors">
+                        <p class="m-0 p-1" *ngIf="loginform.get('rePassword')?.errors?.['required']"> كلمة المرور مطلوبة</p>
+                        <p class="m-0 p-1" *ngIf="loginform.get('rePassword')?.errors?.['minlength']">كلمة المرور لا تقل عن 6 احرف</p>
+                    </div>
+                </div>
+                <div class="my-2">
+                <label for="Color">اللون المفضل</label>
+                <select name="Color" id="Color" class="form-control" required formControlName="Color">
+                    <option *ngFor="let color of Colors" [value]="color.NameEng">{{color.NameAr}}</option>
+                </select>
+                <div *ngIf="loginform.get('Color')?.touched && loginform.get('Color')?.errors"
+                    class="alert alert-danger p-0 mt-1">
+                    <p class="m-0 p-1" *ngIf="loginform.get('Color')?.errors?.['required']">اللون المفضل مطلوب</p>
+                </div>
+            </div>
+                <button [disabled]="loginform.invalid" class="bg-primary btn text-white ms-auto mt-3 d-block w-100">
+                    <h4><span *ngIf="!isloading">حفظ</span></h4>
+                    <i *ngIf="isloading" class="fas fa-spinner fa-spin ms-2"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+</div>

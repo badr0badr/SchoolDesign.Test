@@ -1,0 +1,81 @@
+<div *ngIf="apierror" class="alert alert-danger p-0 mt-1">
+    <p class="m-0 p-1">{{apierror}} </p>
+</div>
+<div class="row mt-3">
+    <div class="row mt-3">
+        <div class="col-md-4">
+            <label> المادة</label>
+            <select class="form-control" name="SubjectId" [(ngModel)]="SubjectId" (change)="GetTitleShare()">
+                <option disabled selected value=''>المادة</option>
+                <option *ngFor="let opt of SubjectIds" value={{opt.id}}>{{ opt.name }}</option>
+            </select>
+        </div>
+    </div>
+    <!-- // -->
+<div class="table-responsive mt-3" *ngIf="Titles">
+    <table class="table table-bordered table-hover table-striped text-center">
+        <thead class="table-dark THhight">
+            <tr>
+                <th class="text-center">م</th>
+                <th>الوظيفة</th>
+                <th>النصاب القانوني</th>
+                <th>عدد المعلمين</th>
+                <th>إجمالي النصاب القانوني</th>
+                <th>إجمالي النصاب الفعلي</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let Map of Titles; let i = index">
+                <td class="text-center">{{ i + 1 }}</td>
+                <td>{{Map.title}}</td>
+                <td>{{Map.legalShare}}</td>
+                <td>{{Map.totalTeachers}}</td>
+                <td>{{Map.totalLegalShare}}</td>
+                <td>{{Map.totalCurrentShare}}</td>
+            </tr>
+        </tbody>
+        <tfoot class="table-light fw-bold">
+            <tr>
+                <td colspan="3" class="text-center bg-success text-white">الإجمالي</td>
+                <!-- <td >{{ getTotal('legalShare') }}</td> -->
+                 <td >{{ getTotal('totalTeachers') }}</td>
+                <td >{{ getTotal('totalLegalShare') }}</td>
+                <td >{{ getTotal('totalCurrentShare') }}</td>
+            </tr>
+        </tfoot>
+    </table>
+    <div>
+        <a (click)="Download1() " class="btn btn-primary ms-auto mt-3 d-block">تنزيل   pdf </a>
+    </div>
+</div>
+    <div class="table-responsive mt-3" *ngIf="Details">
+        <table class="table table-bordered table-hover table-striped text-center">
+            <thead class="table-dark THhight">
+                <tr>
+                    <th class="text-center">م</th>
+                    <th>الصف</th>
+                    <th>نصاب الفصل</th>
+                    <th>عدد الفصول</th>
+                    <th> إجمالي النصاب</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let Map of Details.tShare; let i = index">
+                    <td class="text-center">{{ i + 1 }}</td>
+                    <td> {{Map.className}}</td>
+                    <td> {{Map.legalShare}}</td>
+                    <td> {{Map.classNumber}}</td>
+                    <td>{{ getMultiply(Map.classNumber, Map.legalShare) }}</td>
+                </tr>
+                <tr>
+    <td colspan="3" class="text-center fw-bold bg-success text-white px-4">الإجمالي</td>
+    <td>{{ getTotalClassNumber() }}</td>
+    <td>{{ getTotalShare() }}</td>
+</tr>
+            </tbody>
+        </table>
+            <div>
+        <a (click)="Download2() " class="btn btn-primary ms-auto mt-3 d-block">تنزيل   pdf </a>
+    </div>
+    </div>
+</div>

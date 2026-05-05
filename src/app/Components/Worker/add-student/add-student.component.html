@@ -1,0 +1,307 @@
+<div *ngIf="apierror" class="alert alert-danger p-0 mt-1">
+    <p class="m-0 p-1">{{apierror}}</p>
+</div>
+<div *ngIf="SectionName === 'AddStudent'" class="row my-4">
+    <div class="col-md-2"></div>
+    <div class="col-md-8 shadow-sm p-4 bg-white rounded border-top border-primary border-4">
+        <h3 class="text-center fw-bold mb-4">إضافة طالب </h3>
+
+        <div *ngIf="apierror" class="alert alert-danger p-2 mt-1">
+            <p class="m-0 text-center">{{apierror}}</p>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="fw-bold mb-1"> الفصل</label>
+                <select name="ClassId" class="form-select form-control" [(ngModel)]="ClassId" (change)="Getstudents()" required>
+                    <option value="" disabled selected>اختر الفصل</option>
+                    <option *ngFor="let opt of ClassIds" [value]="opt.id">{{ opt.name }}</option>
+                </select>
+            </div>
+
+            <div class="col-md-12 mb-3">
+                <label class="fw-bold mb-1">اسم الطالب</label>
+                <input type="text" class="form-control" [(ngModel)]="StudentName" placeholder="أدخل اسم الطالب رباعي">
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label class="fw-bold mb-1">النوع</label>
+                <select name="Gender" class="form-select form-control" [(ngModel)]="Gender">
+                    <option value="ذكر">ذكر</option>
+                    <option value="أنثى">أنثى</option>
+                </select>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label class="fw-bold mb-1">الديانة</label>
+                <select name="Religion" class="form-select form-control" [(ngModel)]="Religion">
+                    <option value="مسلم">مسلم</option>
+                    <option value="مسيحي">مسيحي</option>
+                </select>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label class="fw-bold mb-1">الحالة</label>
+                <select name="StudentStatus" class="form-select form-control" [(ngModel)]="Status">
+                    <option value="مستجد">مستجد</option>
+                    <option value="باقي">باقي</option>
+                    <option value="مجمد">مجمد</option>
+                </select>
+            </div>
+        </div>
+
+        <button class="btn btn-primary w-100 mt-4 py-2 fw-bold shadow-sm" (click)="addstudent()">
+            <span>إضافة </span>
+        </button>
+    </div>
+</div>
+<!-- ============تغيير حاله طالب=============== -->
+<div *ngIf="SectionName === 'changeStudent'" class="row my-4 justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white text-center py-3">
+                <h4 class="m-0 fw-bold">تغيير حالة الطلاب - العام الدراسي الحالي</h4>
+            </div>
+            <div class="col-md-6 mb-3 p-3">
+                <label class="fw-bold mb-1"> الفصل</label>
+                <select name="ClassId" class="form-select form-control" [(ngModel)]="ClassId" (change)="GetstudentsData()" required>
+                    <option value="" disabled selected>اختر الفصل</option>
+                    <option *ngFor="let opt of ClassIds" [value]="opt.id">{{ opt.name }}</option>
+                </select>
+            </div>
+            <div class="card-body p-4">
+                <div class="table-responsive">
+                    <table class="table table-hover text-center align-middle border">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="text-end ps-4">اسم الطالب</th>
+                                <th colspan="3">الحالة</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let student of StudentsData ">
+                                <td class="text-end fw-bold ps-4">{{ student.name }}</td>
+                                <td><input class="form-check-input" type="radio" [name]="student.id" [checked]="student.status === 'مستجد'" (change)="statusChange(student.id, 'مستجد')" [id]="'s1'+student.id">
+                                    <label class="form-check-label ms-1" [for]="'s1'+student.id">مستجد</label>
+                                </td>
+                                <td><input class="form-check-input" type="radio" [name]="student.id" [checked]="student.status === 'باقي'" (change)="statusChange(student.id, 'باقي')" [id]="'s2'+student.id">
+                                    <label class="form-check-label ms-1" [for]="'s2'+student.id">باقي</label>
+                                </td>
+                                <td><input class="form-check-input" type="radio" [name]="student.id" [checked]="student.status === 'مجمد'" (change)="statusChange(student.id, 'مجمد')" [id]="'s3'+student.id">
+                                    <label class="form-check-label ms-1" [for]="'s3'+student.id">مجمد</label>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="mt-4 text-center">
+                    <button class="btn btn-primary btn-lg px-5 shadow-sm rounded-pill" (click)="SaveStudentData()">
+                        حفظ
+                    </button>
+                    <p class="text-muted small mt-3">
+                        <i class="fa fa-info-circle me-1"></i>
+                        ملاحظة: الحالة الافتراضية هي "مستجد" لجميع الطلاب ما لم يتم التغيير اليدوي.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ============نوع طالب=============== -->
+<div *ngIf="SectionName === 'typestudent'" class="row my-4 justify-content-center">
+    <div class="col-md-10">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-dark text-white text-center py-3">
+                <h4 class="m-0 fw-bold"><i class="fa fa-users me-2"></i> تحديد نوع الطلاب</h4>
+            </div>
+            <div class="col-md-6 mb-3 p-3">
+                <label class="fw-bold mb-1"> الفصل</label>
+                <select name="ClassId" class="form-select form-control" [(ngModel)]="ClassId" (change)="GetstudentsData()" required>
+                    <option value="" disabled selected>اختر الفصل</option>
+                    <option *ngFor="let opt of ClassIds" [value]="opt.id">{{ opt.name }}</option>
+                </select>
+            </div>
+            <div class="card-body p-4">
+                <div class="table-responsive">
+                    <table class="table table-hover text-center align-middle border">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="text-end ps-4">اسم الطالب</th>
+                                <th colspan="2">النوع</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let student of StudentsData">
+                                <td class="text-end fw-bold ps-4">{{ student.name }}</td>
+                                <td>
+                                    <input class="form-check-input" type="radio" [name]="student.id" [id]="'m' + student.id" (change)="genderChange(student.id, 'ذكر')" [checked]="student.gender === 'ذكر'">
+                                    <label class="form-check-label ms-1" [for]="'m' + student.id">ذكر</label>
+                                </td>
+                                <td>
+                                    <input class="form-check-input" type="radio" [name]="student.id" [id]="'f' + student.id" (change)="genderChange(student.id, 'أنثى')" [checked]="student.gender === 'أنثى'">
+                                    <label class="form-check-label ms-1" [for]="'f' + student.id">أنثى</label>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="mt-4 text-center">
+                    <button class="btn btn-primary btn-lg px-5 shadow-sm rounded-pill" (click)="SaveStudentData()">
+                        حفظ
+                    </button>
+                    <p class="text-muted small mt-3">
+                        <i class="fa fa-check-circle text-success me-1"></i>
+                        يتم تحديد "ذكر" كاختيار تلقائي، يرجى التعديل للطالبات الإناث فقط.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ============حالات الدمج=============== -->
+<div *ngIf="SectionName === 'mergastudent'" class="row my-4 justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-secondary text-white text-center py-3">
+                <h4 class="m-0 fw-bold"><i class="fa fa-wheelchair me-2"></i> تحديد حالات الدمج</h4>
+            </div>
+            <div class="col-md-6 mb-3 p-3">
+                <label class="fw-bold mb-1"> الفصل</label>
+                <select name="ClassId" class="form-select form-control" [(ngModel)]="ClassId" (change)="GetstudentsData()" required>
+                    <option value="" disabled selected>اختر الفصل</option>
+                    <option *ngFor="let opt of ClassIds" [value]="opt.id">{{ opt.name }}</option>
+                </select>
+            </div>
+            <div class="card-body p-4">
+                <div class="table-responsive">
+                    <table class="table table-hover text-center align-middle border">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="text-end ps-4">اسم الطالب</th>
+                                <th colspan="6">حالات الدمج</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let student of StudentsData">
+                                <td class="text-end fw-bold ps-4">{{student.name}}</td>
+                                <td>
+                                    <input class="form-check-input" type="radio" [name]="student.id" value="طبيعي" [checked]="student.margeType === 'طبيعي'" (change)="margeChange(student.id, 'طبيعي')"  [id]="'a'+student.id">
+                                    <label class="form-check-label ms-1" [for]="'a'+student.id">طبيعي</label>
+                                </td>
+                                <td>
+                                    <input class="form-check-input" type="radio" [name]="student.id" value="بطئ التعلم"  [checked]="student.margeType==='بطئ التعلم'" (change)="margeChange(student.id, 'بطئ التعلم')" [id]="'b' + student.id" >
+                                    <label class="form-check-label ms-1" [for]="'b' + student.id">بطئ التعلم</label>
+                                </td>
+                                <td>
+                                    <input class="form-check-input" type="radio" [name]="student.id" value="سمعية" [checked]="student.margeType === 'سمعية'" (change)="margeChange(student.id, 'سمعية')"  [id]="'c'+student.id">
+                                    <label class="form-check-label ms-1" [for]="'c'+student.id">سمعية</label>
+                                </td>
+                                <td>
+                                    <input class="form-check-input" type="radio" [name]="student.id" value="ذهنية" [checked]="student.margeType === 'ذهنية'" (change)="margeChange(student.id, 'ذهنية')" [id]="'d'+student.id">
+                                    <label class="form-check-label ms-1" [for]="'d'+student.id">ذهنية</label>
+                                </td>
+                                <td>
+                                    <input class="form-check-input" type="radio" [name]="student.id" value="حركية" [checked]="student.margeType === 'حركية'" (change)="margeChange(student.id, 'حركية')" [id]="'e'+student.id">
+                                    <label class="form-check-label ms-1" [for]="'e'+student.id">حركية</label>
+                                </td>
+                                <td>
+                                    <input class="form-check-input" type="radio" [name]="student.id" value="بصرية" [checked]="student.margeType === 'بصرية'" (change)="margeChange(student.id, 'بصرية')" [id]="'f'+student.id">
+                                    <label class="form-check-label ms-1" [for]="'f'+student.id">بصرية</label>
+                                 </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="mt-4 text-center">
+                    <button class="btn btn-dark btn-lg px-5 shadow-sm rounded-pill" (click)="SaveStudentData()">
+                        <i class="fa fa-save me-2"></i> حفظ
+                    </button>
+                    <p class="text-muted small mt-3">
+                        <i class="fa fa-info-circle me-1"></i>
+                        برجاء تحديد نوع الدمج للطلاب المستحقين فقط، وترك الخانات فارغة للبقية.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div >
+<!-- ============الديانه=============== -->
+<div *ngIf="SectionName === 'Religion'" class="row my-4 justify-content-center">
+    <div class="col-md-10">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-info text-white text-center py-3">
+                <h4 class="m-0 fw-bold"><i class="fa fa-book me-2"></i> تحديد ديانة الطلاب</h4>
+            </div>
+            <div class="col-md-6 mb-3 p-3">
+                <label class="fw-bold mb-1"> الفصل</label>
+                <select name="ClassId" class="form-select form-control" [(ngModel)]="ClassId" (change)="GetstudentsData()" required>
+                    <option value="" disabled selected>اختر الفصل</option>
+                    <option *ngFor="let opt of ClassIds" [value]="opt.id">{{ opt.name }}</option>
+                </select>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover text-center align-middle border">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="text-end ps-4">اسم الطالب</th>
+                                <th colspan="2">الديانة</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let student of StudentsData ">
+                                <td class="text-end fw-bold ps-4">{{student.name}}</td>
+                                <td>
+                                    <input class="form-check-input" type="radio" [name]="student.id" value="مسلم" [checked]="student.religion === 'مسلم'" (change)="ReligionChange(student.id, 'مسلم')"  [id]="'m'+student.id">
+                                    <label class="form-check-label ms-1" [for]="'m'+student.id">مسلم</label>
+                                </td>
+                                <td>
+                                    <input class="form-check-input" type="radio" [name]="student.id" value="مسيحي" [checked]="student.religion === 'مسيحي'" (change)="ReligionChange(student.id, 'مسيحي')" [id]="'c'+student.id">
+                                    <label class="form-check-label ms-1" [for]="'c'+student.id">مسيحي</label>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="mt-4 text-center">
+                    <button class="btn btn-info text-white btn-lg px-5 shadow-sm rounded-pill" (click)="SaveStudentData()"> حفظ
+                    </button>
+                    <p class="text-muted small mt-3">
+                        <i class="fa fa-info-circle me-1"></i>
+                        ملاحظة: يتم تحديد "مسلم" كاختيار تلقائي، يرجى التغيير للطلاب المسيحيين فقط
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ============الجدول================ -->
+<div *ngIf="Students.length > 0" class="container mt-5">
+    <div class="table-responsive shadow-sm">
+        <table class="table table-hover table-bordered text-center align-middle bg-white">
+            <thead class="table-dark">
+                <tr>
+                    <th>اسم الطالب</th>
+                    <th>النوع</th>
+                    <th>الديانة</th>
+                    <th>الدمج</th>
+                    <th>الحالة</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let student of Students">
+                    <td class="fw-bold">{{student.name}}</td>
+                    <td>{{student.gender}}</td>
+                    <td>{{student.religion}}</td>
+                    <td>{{student.margeType}}</td>
+                    <td>
+                        <span class="badge bg-secondary">{{student.status}}</span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

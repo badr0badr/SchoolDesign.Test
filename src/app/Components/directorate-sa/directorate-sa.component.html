@@ -1,0 +1,474 @@
+<!-- شئون طلاب -->
+<div class="container-fluid my-4" dir="rtl">
+    <div *ngIf="SectionName === 'statistics-sa'">
+
+        <div class="row mb-4 justify-content-center">
+            <div class="col-md-5">
+                <label class="form-label fw-bold text-primary">اختر نوع الإحصائية</label>
+                <select class="form-select border-primary shadow-sm text-center" [(ngModel)]="selectedReport"
+                    (change)="onReportChange()">
+                    <option value="" disabled>--- اختر من هنا ---</option>
+                    <option value="census">حصر الطلبة</option>
+                    <option value="success">نسب النجاح</option>
+                </select>
+            </div>
+        </div>
+
+        <div *ngIf="selectedReport === 'census'" class="animate__animated animate__fadeIn">
+
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-dark text-white text-center py-2">
+                    <h5 class="mb-0 text-white text-center">بيان حصر الطلبة بإدارة .................</h5>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-bordered align-middle text-center mb-0">
+                        <thead class="table-light text-dark">
+                            <tr>
+                                <th rowspan="2">المرحلة</th>
+                                <th colspan="3">الحالة</th>
+                                <th rowspan="2" class="table-primary text-dark">الاجمالي</th>
+                                <th colspan="2">النوع</th>
+                                <th colspan="2">الديانة</th>
+                                <th rowspan="2">دمج</th>
+                            </tr>
+                            <tr>
+                                <th>مستجد</th>
+                                <th>باقي</th>
+                                <th>مجمد</th>
+                                <th>ذكر</th>
+                                <th>أنثى</th>
+                                <th>مسلم</th>
+                                <th>مسيحي</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <a href="javascript:void(0)" (click)="toggleStage('الابتدائية')"
+                                        class="fw-bold text-decoration-none">
+                                        المرحلة الابتدائية
+                                    </a>
+                                </td>
+                                <td>100</td>
+                                <td>20</td>
+                                <td>10</td>
+                                <td class="table-primary fw-bold text-dark">130</td>
+                                <td>65</td>
+                                <td>65</td>
+                                <td>120</td>
+                                <td>10</td>
+                                <td><span class="text-success">✔</span></td>
+                            </tr>
+                            <tr class="table-warning fw-bold">
+                                <td>إجمالي الطلبة</td>
+                                <td>100</td>
+                                <td>20</td>
+                                <td>10</td>
+                                <td>130</td>
+                                <td>65</td>
+                                <td>65</td>
+                                <td>120</td>
+                                <td>10</td>
+                                <td>-</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div *ngIf="selectedStage !== ''" class="card shadow-sm border-primary">
+                <div class="card-header bg-primary text-white py-2 d-flex justify-content-between align-items-center">
+                    <h6 class="mb-0 mx-auto text-white text-center">بيان بأعداد المرحلة ({{selectedStage}}) بإدارة
+                        (................)</h6>
+                    <button class="btn-close btn-close-white shadow-none" (click)="selectedStage = ''"></button>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-sm table-bordered text-center mb-0">
+                        <thead class="table-light text-dark">
+                            <tr>
+                                <th rowspan="2">الصف</th>
+                                <th colspan="3">الحالة</th>
+                                <th rowspan="2" class="table-primary text-dark">الاجمالي</th>
+                                <th colspan="2">النوع</th>
+                                <th colspan="2">الديانة</th>
+                                <th rowspan="2">دمج</th>
+                            </tr>
+                            <tr>
+                                <th>مستجد</th>
+                                <th>باقي</th>
+                                <th>مجمد</th>
+                                <th>ذكر</th>
+                                <th>أنثى</th>
+                                <th>مسلم</th>
+                                <th>مسيحي</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="fw-bold">الصف الأول</td>
+                                <td>40</td>
+                                <td>5</td>
+                                <td>0</td>
+                                <td class="table-primary fw-bold text-dark">45</td>
+                                <td>25</td>
+                                <td>20</td>
+                                <td>40</td>
+                                <td>5</td>
+                                <td><span class="text-danger">✖</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+
+        <div *ngIf="selectedReport === 'success'" class="animate__animated animate__fadeIn">
+
+            <!-- <div class="alert alert-primary text-center fw-bold shadow-sm mb-4">
+        بيان نسب النجاح للمراحل التعليمية بإدارة (................)
+      </div> -->
+
+            <div class="row g-4">
+                <div class="col-12">
+                    <div class="card shadow-sm border-0 mb-3 text-nowrap">
+                        <div class="card-header bg-success text-white py-2 fw-bold text-center text-white">المرحلة
+                            الابتدائية</div>
+                        <table class="table table-bordered table-sm text-center align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>الصف</th>
+                                    <th>المادة</th>
+                                    <th class="bg-light">النسبة</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td rowspan="2" class="fw-bold bg-light"> الرابع الابتدائي </td>
+                                    <td>لغة عربية</td>
+                                    <td class="fw-bold text-success">95%</td>
+                                </tr>
+                                <tr>
+                                    <td>علوم</td>
+                                    <td class="fw-bold text-success">90%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <div class="card shadow-sm border-0 mb-3 text-nowrap">
+                        <div class="card-header bg-info text-white py-2 fw-bold text-center text-white">المرحلة
+                            الإعدادية</div>
+                        <table class="table table-bordered table-sm text-center align-middle mb-0">
+                            <thead class="table-light text-dark">
+                                <tr>
+                                    <th>الصف</th>
+                                    <th>المادة</th>
+                                    <th class="bg-light">النسبة</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="fw-bold bg-light">الثالث الإعدادي</td>
+                                    <td>رياضيات</td>
+                                    <td class="fw-bold text-info">90%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="card shadow-sm border-0 mb-3 text-nowrap">
+                        <div class="card-header py-2 fw-bold text-center text-white text-white"
+                            style="background-color: #707070;">المرحلة الثانوية</div>
+                        <table class="table table-bordered table-sm text-center align-middle mb-0">
+                            <thead class="table-light text-dark">
+                                <tr>
+                                    <th>الصف</th>
+                                    <th>المادة</th>
+                                    <th class="bg-light">النسبة</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="fw-bold bg-light">الثالث الثانوي</td>
+                                    <td>فيزياء</td>
+                                    <td class="fw-bold text-primary">85%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- دي صفحه التوجيه الفني لحد متتعمل  -->
+ <div class="container my-4" dir="rtl">
+  
+  <div class="text-center mb-5">
+    <h4 class="fw-bold border-bottom d-inline-block pb-2 border-primary">
+      بيان المعلمين القائمين لتدريس مادة (................) بإدارة (................)
+    </h4>
+  </div>
+
+  <div class="row g-3">
+    
+    <div class="col-12">
+      <div class="card shadow-sm mb-3">
+        <div class="card-header bg-success text-white py-3 cursor-pointer d-flex justify-content-between align-items-center" 
+             (click)="toggleStage('primary')" role="button">
+          <h5 class="mb-0">المرحلة الابتدائية</h5>
+          <i class="bi" [ngClass]="selectedStage === 'primary' ? 'bi-chevron-up' : 'bi-chevron-down'"></i>
+        </div>
+        
+        <div *ngIf="selectedStage === 'primary'" class="card-body p-0 animate__animated animate__fadeIn">
+          <div class="table-responsive">
+            <table class="table table-bordered text-center align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th>الوظيفة (على الكادر)</th>
+                  <th>عدد المعلمين</th>
+                  <th>النصاب القانوني</th>
+                  <th>إجمالي الحصص الأسبوعية</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>معلم خبير</td>
+                  <td>10</td>
+                  <td>16 حصة</td>
+                  <td>160</td>
+                </tr>
+                <tr>
+                  <td>معلم أول أ</td>
+                  <td>15</td>
+                  <td>18 حصة</td>
+                  <td>270</td>
+                </tr>
+                <tr class="table-dark fw-bold">
+                  <td>الإجمالي</td>
+                  <td>25</td>
+                  <td>34</td>
+                  <td>430</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12">
+      <div class="card shadow-sm mb-3">
+        <div class="card-header bg-info text-white py-3 cursor-pointer d-flex justify-content-between align-items-center" 
+             (click)="toggleStage('prep')" role="button">
+          <h5 class="mb-0">المرحلة الإعدادية</h5>
+          <i class="bi" [ngClass]="selectedStage === 'prep' ? 'bi-chevron-up' : 'bi-chevron-down'"></i>
+        </div>
+        
+        <div *ngIf="selectedStage === 'prep'" class="card-body p-0 animate__animated animate__fadeIn">
+          <table class="table table-bordered text-center mb-0">
+             <thead class="table-light">
+                <tr>
+                  <th>الوظيفة</th><th>عدد المعلمين</th><th>النصاب</th><th>إجمالي الحصص</th>
+                </tr>
+             </thead>
+             <tbody>
+                <tr><td>معلم أول</td><td>8</td><td>18</td><td>144</td></tr>
+                <tr class="table-dark fw-bold"><td>الإجمالي</td><td>8</td><td>18</td><td>144</td></tr>
+             </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12">
+      <div class="card shadow-sm mb-3">
+        <div class="card-header bg-indigo text-white py-3 cursor-pointer d-flex justify-content-between align-items-center" 
+             style="background-color: #5f5f5f;" (click)="toggleStage('secondary')" role="button">
+          <h5 class="mb-0 text-white">المرحلة الثانوية</h5>
+          <i class="bi text-white" [ngClass]="selectedStage === 'secondary' ? 'bi-chevron-up' : 'bi-chevron-down'"></i>
+        </div>
+        
+        <div *ngIf="selectedStage === 'secondary'" class="card-body p-0 animate__animated animate__fadeIn">
+          <table class="table table-bordered text-center mb-0 text-nowrap">
+             <thead class="table-light text-dark">
+                <tr>
+                  <th>الوظيفة</th><th>عدد المعلمين</th><th>النصاب</th><th>إجمالي الحصص</th>
+                </tr>
+             </thead>
+             <tbody>
+                <tr><td>كبير معلمين</td><td>5</td><td>14</td><td>70</td></tr>
+                <tr class="table-dark fw-bold"><td>الإجمالي</td><td>5</td><td>14</td><td>70</td></tr>
+             </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="text-center mb-4">
+    <h4 class="fw-bold border-bottom d-inline-block pb-2 border-danger">
+      بيان المعلمين القائمين على تدريس المواد بالمرحلة (...............) بإدارة (.....................)
+    </h4>
+  </div>
+
+  <div class="card shadow-sm border-0 mb-5">
+    <div class="table-responsive">
+      <table class="table table-bordered text-center align-middle mb-0">
+        <thead class="table-dark">
+          <tr>
+            <th>المادة</th>
+            <th>عدد المعلمين</th>
+            <th>إجمالي الحصص الأسبوعية</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <a href="javascript:void(0)" (click)="toggleSubject('اللغة العربية')" class="fw-bold text-decoration-none">
+                اللغة العربية
+              </a>
+            </td>
+            <td>20</td>
+            <td>360</td>
+          </tr>
+          <tr>
+            <td>
+              <a href="javascript:void(0)" (click)="toggleSubject('الرياضيات')" class="fw-bold text-decoration-none">
+                الرياضيات
+              </a>
+            </td>
+            <td>15</td>
+            <td>280</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div *ngIf="selectedSubject !== ''" class="card shadow-sm border-danger animate__animated animate__fadeInUp">
+    <div class="card-header bg-danger text-white py-2 d-flex justify-content-between align-items-center">
+      <h6 class="mb-0 mx-auto text-white">بيان المعلمين القائمين على تدريس مادة ({{selectedSubject}})</h6>
+      <button class="btn-close btn-close-white shadow-none" (click)="selectedSubject = ''"></button>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-bordered text-center align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>الوظيفة</th>
+            <th>النصاب القانوني</th>
+            <th>عدد المعلمين</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>معلم خبير</td>
+            <td>16</td>
+            <td>5</td>
+          </tr>
+          <tr>
+            <td>معلم أول أ</td>
+            <td>18</td>
+            <td>10</td>
+          </tr>
+          <tr class="table-secondary fw-bold">
+            <td>الإجمالي</td>
+            <td>-</td>
+            <td>15</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- متابعه الطلبه -->
+<div class="row mb-4 justify-content-center">
+    <div class="col-md-4 text-center">
+      <label class="form-label fw-bold text-primary">اختر الشهر</label>
+      <select class="form-select border-primary shadow-sm text-center" 
+              [(ngModel)]="selectedMonth" 
+              (change)="onMonthChange()">
+        <option value="" disabled>--- اختر الشهر ---</option>
+        <option value="أكتوبر">أكتوبر</option>
+        <option value="نوفمبر">نوفمبر</option>
+        <option value="ديسمبر">ديسمبر</option>
+      </select>
+    </div>
+  </div>
+
+  <div *ngIf="selectedMonth !== ''" class="animate__animated animate__fadeIn">
+    <div class="card shadow-sm border-0 mb-5">
+      <div class="card-header bg-dark text-white text-center py-2">
+        <h5 class="mb-0 text-white">متابعة مدارس إدارة (............) - شهر {{selectedMonth}}</h5>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-bordered align-middle text-center mb-0">
+          <thead class="table-light text-dark">
+            <tr>
+              <th rowspan="2">المدرسة</th>
+              <th colspan="4">الأسبوع</th>
+              <th rowspan="2" class="table-warning">الامتحان الشهري</th>
+            </tr>
+            <tr>
+              <th>الأول</th><th>الثاني</th><th>الثالث</th><th>الرابع</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <a href="javascript:void(0)" (click)="toggleSchool('مدرسة الأمل الابتدائية')" class="fw-bold text-decoration-none">
+                  مدرسة الأمل الابتدائية
+                </a>
+              </td>
+              <td>✔</td><td>✔</td><td>✔</td><td>✔</td>
+              <td class="table-warning">83</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div *ngIf="selectedSchool !== ''" class="card shadow-sm border-primary animate__animated animate__slideInUp">
+      <div class="card-header bg-primary text-white py-2 d-flex justify-content-between align-items-center">
+        <h6 class="mb-0 mx-auto text-white">متابعة صفوف ({{selectedSchool}}) - شهر {{selectedMonth}}</h6>
+        <button class="btn-close btn-close-white shadow-none" (click)="selectedSchool = ''"></button>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-bordered text-center align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th rowspan="2">الصف</th>
+              <th colspan="4">الأسبوع</th>
+              <th rowspan="2" class="table-info">الامتحان الشهري</th>
+            </tr>
+            <tr>
+              <th>الأول</th><th>الثاني</th><th>الثالث</th><th>الرابع</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="fw-bold">الصف الرابع</td>
+              <td>✔</td><td>✔</td><td>✔</td><td>✔</td>
+              <td class="table-info">95%</td>
+            </tr>
+            <tr>
+              <td class="fw-bold">الصف الخامس</td>
+              <td>✔</td><td>✔</td><td>✔</td><td>✔</td>
+              <td class="table-info">92%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+
+
+</div>

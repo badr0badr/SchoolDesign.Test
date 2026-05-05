@@ -1,0 +1,41 @@
+<div class="row mt-3">
+    <div class="col-md-4">
+         <label for="">اسم المعلم </label>
+        <select class="form-control" name="TeacherId" [(ngModel)]="TeacherId">
+            <!-- <option disabled selected value=''>اسم المعلم</option> -->
+            <option *ngFor="let opt of TeacherIds" value={{opt.id}}>{{ opt.name }}</option>
+        </select>
+    </div>
+    <div class="col-md-4">
+         <label for=""> الوظيفة المسكن إليها</label>
+        <select class="form-control" name="TitleId" [(ngModel)]="TitleId">
+            <!-- <option disabled selected value=''>الوظيفة المسكن إليها</option> -->
+            <option *ngFor="let opt of TitleIds" value={{opt.id}}>{{ opt.name }}</option>
+        </select>
+    </div>
+    <div class="col-md-4">
+        <label for="">تاريخ التسجيل</label>
+    <input type="date" class="form-control" name="Date" [(ngModel)]="Date">
+    </div>
+</div>
+  <button [disabled]="TeacherId==0 || TitleId==0 || Date==''" (click)="AddTitle()" class="btn btn-primary ms-auto mt-3 d-block">
+                <span>إضافة</span>
+            </button>
+<div class="my-3">
+    <table class="table table-bordered table-striped text-center">
+        <thead>
+            <tr>
+                <th>اسم المعلم</th>
+                <th> الوظيفة المسكن إليها</th>
+                <th> تاريخ التوظيف </th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let share of SchoolShare ">
+                <td>{{share.teacherName}}</td>
+                <td>{{share.title}}</td>
+                <td>{{share.titleDate}}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>

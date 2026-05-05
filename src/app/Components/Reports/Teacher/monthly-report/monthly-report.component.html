@@ -1,0 +1,70 @@
+<div *ngIf="apierror" class="alert alert-danger p-0 mt-1">
+    <p class="m-0 p-1">{{apierror}}</p>
+</div>
+<div class="row mt-2">
+    <div class="col-md-4 mt-2">
+                       <label>  اسم الفصل</label>
+        <select class="form-control" name="ClassId" (change)="changeTC()" [(ngModel)]="TCID">
+            <option disabled selected value=''>فصل</option>
+            <option *ngFor="let opt of TeacherClassesIds" value={{opt.id}}>
+                <div>{{ opt.classFullId }}</div> ({{opt.subjectName}})
+            </option>
+        </select>
+    </div>
+        <div class="col-md-4 mt-2">
+                           <label>   الشهر </label>
+        <select class="form-control" name="ClassId" [(ngModel)]="Month">
+            <option disabled selected value=''>شهر</option>
+            <option *ngFor="let opt of Months" value={{opt.id}}>{{ opt.name }}</option>
+        </select>
+    </div>
+    <div class="col-md-4 mt-2 text-center">
+        <button (click)="GetReport()" class="btn btn-primary ms-auto mt-3">عرض</button>
+    </div>
+</div>
+<div class="row mt-3 text-center" *ngIf="MonthlyReport.length>0">
+<table class="table table-bordered table-striped">
+    <thead>
+      <tr>
+        <th rowspan="2">اسم الطالب</th>
+        <th rowspan="2">الإمتحان الشهري</th>
+        <ng-container *ngIf="MonthlyReport.length > 0">
+          <th
+            *ngFor="let week of MonthlyReport[0].weeks; index as i"
+            colspan="4"
+          >
+            {{ week.weekName }}
+          </th>
+        </ng-container>
+      </tr>
+      <tr>
+        <ng-container *ngIf="MonthlyReport.length > 0">
+          <ng-container
+            *ngFor="let week of MonthlyReport[0].weeks">
+            <th>تقييم أسبوعى</th>
+            <th>الواجبات المنزلية</th>
+            <th>المواظبة و السلوك</th>
+            <th>المجموع</th>
+          </ng-container>
+        </ng-container>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let studentData of MonthlyReport">
+        <td>{{ studentData.studentName }}</td>
+        <td>{{ studentData.exam | number: '1.2-2' }}</td>
+
+        <ng-container *ngFor="let weekData of studentData.weeks">
+          <td>{{ weekData.review | number: '1.2-2' }}</td>
+          <td>{{ weekData.homework | number: '1.2-2' }}</td>
+          <td>{{ weekData.behavior | number: '1.2-2' }}</td>
+          <td><strong>{{ weekData.total | number: '1.2-2' }}</strong></td>
+        </ng-container>
+      </tr>
+    </tbody>
+</table>
+
+    <div>
+        <a (click)="Download()" class="btn btn-primary ms-auto mt-3 d-block">تحميل التقرير</a>
+    </div>
+</div>

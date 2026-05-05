@@ -1,0 +1,236 @@
+<div *ngIf="apierror" class="alert alert-danger p-0 mt-1">
+    <p class="m-0 p-1">{{apierror}}</p>
+</div>
+<div *ngIf="!IsStartEdit">
+    <div class="row mt-2" *ngIf="Absent">
+        <div *ngIf="Absent.h.length>0 && Absent.h[Absent.h.length-1].totalStudent>0">
+            <h3 class="mt-4">إجمالي الغياب اليومي للمرحلة الثانوية</h3>
+            <table class="table table-bordered table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>الصف</th>
+                        <th>إجمالي الطلبة</th>
+                        <th>إجمالي الحاضرين</th>
+                        <th>إجمالي الغائبين</th>
+                        <th>نسبة الحضور</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let Absent of Absent.h">
+                        <td class="p-3">{{ Absent.name }}</td>
+                        <td class="p-3">{{ Absent.totalStudent }}</td>
+                        <td class="p-3">{{ Absent.totalAbsent }}</td>
+                        <td class="p-3">{{ Absent.totalExist }}</td>
+                        <td class="p-3">{{ Absent.present }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="row mt-2" *ngIf="Absent.g.length>0 && Absent.g[Absent.g.length-1].totalStudent>0">
+            <h3 class="mt-4">إجمالي الغياب اليومي للمرحلة الاعدادية</h3>
+            <table class="table table-bordered table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>الصف</th>
+                        <th>إجمالي الطلبة</th>
+                        <th>إجمالي الحاضرين</th>
+                        <th>إجمالي الغائبين</th>
+                        <th>نسبة الحضور</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let Absent of Absent.g">
+                        <td class="p-3">{{ Absent.name }}</td>
+                        <td class="p-3">{{ Absent.totalStudent }}</td>
+                        <td class="p-3">{{ Absent.totalAbsent }}</td>
+                        <td class="p-3">{{ Absent.totalExist }}</td>
+                        <td class="p-3">{{ Absent.present }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="row mt-2" *ngIf="Absent.f.length>0 && Absent.f[Absent.f.length-1].totalStudent>0">
+            <h3 class="mt-4">إجمالي الغياب اليومي للمرحلة الإبتدائية</h3>
+            <table class="table table-bordered table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>الصف</th>
+                        <th>إجمالي الطلبة</th>
+                        <th>إجمالي الحاضرين</th>
+                        <th>إجمالي الغائبين</th>
+                        <th>نسبة الحضور</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let Absent of Absent.f">
+                        <td class="p-3">{{ Absent.name }}</td>
+                        <td class="p-3">{{ Absent.totalStudent }}</td>
+                        <td class="p-3">{{ Absent.totalAbsent }}</td>
+                        <td class="p-3">{{ Absent.totalExist }}</td>
+                        <td class="p-3">{{ Absent.present }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <br>
+    <div class="row mt-2" *ngIf="Absent">
+        <div class="row mt-2" *ngIf="Absent.data.length>0">
+            <table class="table table-bordered table-striped">
+                <thead class="table-dark text-center">
+                    <tr>
+                        <th>الفصل</th>
+                        <th>المعلم</th>
+                        <th>عدد الغائبين</th>
+                        <th *ngIf="Userdata.role!=='Manager'"> إضافة </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let Abs of Absent.data; let i = index">
+                        <td class="p-3">{{ Abs.classFullId }}</td>
+                        <td class="p-3">{{ Abs.teacherName }}</td>
+                        <td class="p-3">{{ Abs.absent }}</td>
+                        <td *ngIf="Userdata.role!=='Manager'">
+                            <a *ngIf="Abs.absent!=='لم يتم التسجيل بعد'" class="btn btn-info mx-1"
+                                (click)="ShowAbsentData(Abs.id,Abs.classId,Abs.classFullId)">عرض</a>
+                            <a *ngIf="Abs.absent!=='لم يتم التسجيل بعد'" class="btn btn-danger mx-1"
+                                (click)="ViewDAlert(Abs.classId)">حذف</a>
+                            <a *ngIf="Abs.absent==='لم يتم التسجيل بعد'" class="btn btn-warning mx-1"
+                                (click)="AddAbsentData(Abs.classId,Abs.classFullId)">إضافة</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<div *ngIf="AbsentData.length>0" class="row">
+    <h3 class="mt-4">تفاصيل الغياب الصف <span dir="ltr">{{ClassFullId}}</span></h3>
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th class="text-center">م</th>
+                <th>اسم الطالب</th>
+                <th>عدد الغياب الكلي</th>
+                <th>الحضور</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let student of AbsentData; let i = index">
+                <td class="text-center">{{ i + 1 }}</td>
+                <td>{{ student.studentName }}</td>
+                <td *ngIf="student.level===1">{{student.totalAbsent}}</td>
+                <td *ngIf="student.level===0" class="text-warning">{{student.totalAbsent}}</td>
+                <td *ngIf="student.level===-1" class="text-danger">{{student.totalAbsent}}</td>
+                <td *ngIf="Userdata.role !='PA' && Userdata.role !='StudentSuper'&&Userdata.role !='SubManager'"
+                    class="text-center">
+                    <span *ngIf="student.isExist===true" class="text-success"><i class="fa-solid fa-check"></i></span>
+                    <span *ngIf="student.isExist===false" class="text-danger"><i class="fa-solid fa-xmark"></i></span>
+                </td>
+                <td *ngIf="Userdata.role =='PA' || Userdata.role =='StudentSuper'||Userdata.role =='SubManager'">
+                    <a (click)="ChangeAbsentData(i)" class="form-control text-center">
+                        <span *ngIf="student.isExist===true" class="text-success"><i
+                                class="fa-solid fa-check"></i></span>
+                        <span *ngIf="student.isExist===false" class="text-danger"><i
+                                class="fa-solid fa-xmark"></i></span>
+                    </a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <button *ngIf="IsStartEdit" (click)="ViewSaveAlert()" class="btn btn-primary my-2">حفظ</button>
+    <button (click)="CloseView()" class="btn btn-warning  my-2">إلغاء</button>
+</div>
+<div *ngIf="VSAlert"
+    class="ViewAlert position-fixed z-3 top-0 bottom-0 start-0 end-0 d-flex justify-content-center align-items-center">
+    <div class="bg-white p-5 rounded overflow-auto max-height-600">
+        <div class="text-center my-4">
+            <h2>هل تريد تأكيد حفظ غياب الطلاب</h2>
+        </div>
+        <div class="d-flex justify-content-between my-3">
+            <button (click)="SaveResetAbsentData()" class="btn btn-primary">تأكيد حفظ الغياب</button>
+            <button (click)="ViewSaveAlert()" class="btn btn-primary">إلغاء</button>
+        </div>
+    </div>
+</div>
+
+<!-- Add -->
+
+<div *ngIf="IsAddAbsent" class="col-md-4 mt-2">
+    <label for="TeacherId"> معلم </label>
+    <select class="form-control" name="ClassId" [(ngModel)]="TeacherId">
+        <option disabled selected value=''>معلم</option>
+        <option *ngFor="let opt of Teachers" value={{opt.id}}>{{ opt.name }}</option>
+    </select>
+</div>
+<div *ngIf="StudentsAbsent.length>0" class="row mt-3">
+    <h4 class="text-success text-center mb-3">فصل : {{ ClassFullId}}</h4>
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th class="text-center">م</th>
+                <th>الاسم</th>
+                <th>الحضور</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let student of StudentsAbsent; let i = index">
+                <td class="text-center">{{ i + 1 }}</td>
+                <td>{{ student.name }}</td>
+                <td><a (click)="ChangeAbsent(i)" class="form-control text-center">
+                        <span *ngIf="student.isExist===true" class="text-success"><i
+                                class="fa-solid fa-check"></i></span>
+                        <span *ngIf="student.isExist===false" class="text-danger"><i
+                                class="fa-solid fa-xmark"></i></span>
+                    </a></td>
+            </tr>
+        </tbody>
+    </table>
+    <div>
+        <button (click)="ViewAlert()" class="btn btn-primary ms-auto mt-3 d-block">حفظ الغياب </button>
+    </div>
+</div>
+<div *ngIf="VAlert"
+    class="ViewAlert position-fixed z-3 top-0 bottom-0 start-0 end-0 d-flex justify-content-center align-items-center">
+    <div class="bg-white p-5 rounded overflow-auto max-height-600">
+        <div class="text-center my-4">
+            <h2>هل تريد تأكيد حفظ غياب الطلاب</h2>
+            <table class="table table-bordered table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th class="text-center">م</th>
+                        <th>الاسم</th>
+                        <th>الحضور</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let student of StudentsAbsent; let i = index">
+                        <td class="text-center" *ngIf="student.isExist===false">{{ i + 1 }}</td>
+                        <td *ngIf="student.isExist===false">{{ student.name }}</td>
+                        <td *ngIf="student.isExist===false">
+                            <a (click)="ChangeAbsent(i)" class="form-control text-center">
+                                <span class="text-danger"><i class="fa-solid fa-xmark"></i></span>
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="d-flex justify-content-between my-3">
+            <button (click)="SaveStudentAbsent()" class="btn btn-primary">تأكيد حفظ الغياب</button>
+            <button (click)="ViewAlert()" class="btn btn-primary">إلغاء</button>
+        </div>
+    </div>
+</div>
+<div *ngIf="DAlert"
+    class="ViewAlert position-fixed z-3 top-0 bottom-0 start-0 end-0 d-flex justify-content-center align-items-center">
+    <div class="bg-white p-5 rounded overflow-auto max-height-600">
+        <div class="text-center my-4">
+            <h2>هل تريد تأكيد حذف الغياب</h2>
+        </div>
+        <div class="d-flex justify-content-between my-3">
+            <button (click)="DeleteAbsentData()" class="btn btn-primary">تأكيد حذف الغياب</button>
+            <button (click)="ViewDAlert(0)" class="btn btn-primary">إلغاء</button>
+        </div>
+    </div>
+</div>

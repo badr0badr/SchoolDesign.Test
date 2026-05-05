@@ -1,0 +1,562 @@
+<div *ngIf="apierror" class="alert alert-danger p-0 mt-1">
+    <p class="m-0 p-1">{{apierror}}</p>
+</div>
+<div *ngIf="Students.length===0" class="row mt-3">
+    <div class="col-md-4 mt-2">
+        <label for="TeacherId"> الفصل</label>
+        <select class="form-control" name="ClassId" (change)="changeTC()" [(ngModel)]="TCID">
+            <option disabled selected value=''>فصل</option>
+            <option *ngFor="let opt of TeacherClassesIds" value={{opt.id}}>
+                <div>{{ opt.classFullId }}</div> ({{opt.subjectName}})
+            </option>
+        </select>
+    </div>
+    <div class="col-md-4 mt-2">
+        <label for="TeacherId"> الشهر </label>
+        <select class="form-control" name="ClassId" [(ngModel)]="Month" (change)="GetWeeksForMonth()">
+            <option disabled selected value=''>شهر</option>
+            <option *ngFor="let opt of Months" value={{opt.id}}>{{ opt.name }}</option>
+        </select>
+    </div>
+    <div class="col-md-4 mt-2">
+        <label for="TeacherId"> الأسبوع</label>
+        <select class="form-control" name="WeekId" [(ngModel)]="WeekId">
+            <option disabled selected value=''>الأسبوع</option>
+            <option *ngFor="let opt of WeekIds" value={{opt.id}}>{{ opt.name }}</option>
+        </select>
+    </div>
+    <div class="col-md-4 mt-2 text-center">
+        <button (click)="IsClassExist()" class="btn btn-primary ms-auto mt-3">عرض</button>
+    </div>
+</div>
+
+<div *ngIf="Students.length>0 && !showAverages">
+    <div class="row" *ngIf="Average">
+        <h4 class="text-success text-center mb-3">متوسط الفصل</h4>
+        <table class="table table-responsive table-bordered table-striped text-center">
+            <thead class="table-dark">
+                <tr>
+                    <th>الفصل</th>
+                    <ng-container *ngIf="TeacherClassesId.level===1">
+                        <th>
+                            <div>كراس اداء صفى</div>
+                        </th>
+                        <th>
+                            <div>كراس الواجب</div>
+                        </th>
+                        <th>
+                            <div>كراس النشاط</div>
+                        </th>
+                        <th>
+                            <div>تقييم أسبوعى</div>
+                        </th>
+                        <th>
+                            <div>مهام شفهية</div>
+                        </th>
+                        <th>
+                            <div>مهام مهارية</div>
+                        </th>
+                        <th>
+                            <div>حضور و مواظبة</div>
+                        </th>
+                    </ng-container>
+                    <ng-container *ngIf="TeacherClassesId.level===2">
+                        <th>
+                            <div>كراس الواجب</div>
+                        </th>
+                        <th>
+                            <div>كراس النشاط</div>
+                        </th>
+                        <th>
+                            <div>تقييم أسبوعى</div>
+                        </th>
+                        <th>
+                            <div>المهام الأدائية</div>
+                        </th>
+                        <th>
+                            <div>المواظبة و السلوك</div>
+                        </th>
+                    </ng-container>
+                    <ng-container *ngIf="TeacherClassesId.level===3">
+                        <th>
+                            <div>تقييم أسبوعى</div>
+                        </th>
+                        <th>
+                            <div>الواجبات المنزلية</div>
+                        </th>
+                        <th>
+                            <div>المواظبة و السلوك</div>
+                        </th>
+                    </ng-container>
+                    <ng-container *ngIf="TeacherClassesId.level===4">
+                        <th>
+                            <div>تقييم أسبوعى</div>
+                        </th>
+                        <th>
+                            <div>الواجبات المنزلية</div>
+                        </th>
+                    </ng-container>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>{{Average.name}}</td>
+                    <ng-container *ngIf="TeacherClassesId.level===1">
+                        <td>{{ Average.classwork }}</td>
+                        <td>{{ Average.homework }}</td>
+                        <td>{{ Average.activity }}</td>
+                        <td>{{ Average.review }}</td>
+                        <td>{{ Average.oral }}</td>
+                        <td>{{ Average.missions }}</td>
+                        <td>{{ Average.behavior }}</td>
+                    </ng-container>
+                    <ng-container *ngIf="TeacherClassesId.level===2">
+                        <td>{{ Average.homework }}</td>
+                        <td>{{ Average.activity }}</td>
+                        <td>{{ Average.review }}</td>
+                        <td>{{ Average.missions }}</td>
+                        <td>{{ Average.behavior }}</td>
+                    </ng-container>
+                    <ng-container *ngIf="TeacherClassesId.level===3">
+                        <td>{{ Average.review }}</td>
+                        <td>{{ Average.homework }}</td>
+                        <td>{{ Average.behavior }}</td>
+                    </ng-container>
+                    <ng-container *ngIf="TeacherClassesId.level===4">
+                        <td>{{ Average.review }}</td>
+                        <td>{{ Average.homework }}</td>
+                    </ng-container>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="row mt-3">
+        <div class="col-md-6 my-2">
+            <h4 *ngIf="TeacherClassesId.id!==0" class="text-success text-center mb-3">فصل : {{
+                TeacherClassesId.classFullId }}</h4>
+        </div>
+        <div class="col-md-6 my-2">
+            <h4 *ngIf="TeacherClassesId.id" class="text-success text-center mb-3">{{ WeekName }}</h4>
+        </div>
+        <div class="col-md-5 my-2" *ngIf="!IsForAll">
+            <label>الطالب</label>
+            <select class="form-control mb-3" name="ClassId" [(ngModel)]="studentId" (change)="changestudentIndex()">
+                <option disabled selected value=''>طالب</option>
+                <option *ngFor="let opt of Students" value={{opt.id}}>{{ opt.name }}</option>
+            </select>
+        </div>
+        <div #targetElement *ngIf="!IsForAll" class="col-md-5 d-flex align-items-center justify-content-center my-2">
+            <h5>الطالب : {{StudentIndex+1}}) {{Students[StudentIndex].name}}</h5>
+        </div>
+        <div *ngIf="IsForAll" class="col-md-10 d-flex align-items-center justify-content-center my-2">
+            <h5>الدرجة لكل الطلاب</h5>
+        </div>
+        <div class="col-md-2 my-2">
+            <label>إضافة للكل</label>
+            <input type="checkbox" class="form-check-input ms-2" name="IsForAll" [(ngModel)]="IsForAll"
+                (change)="IsAll()" />
+        </div>
+
+        <ng-container *ngIf="TeacherClassesId.level===1">
+            <div class="col-6 col-md-4 my-2">
+                <label>كراس اداء صفى</label>
+                <input type="number" class="form-control" name="Classwork" [(ngModel)]="Classwork"
+                    (input)="ChangeIsValid()" placeholder="أدخل كراس اداء صفى">
+                <div *ngIf="this.Classwork < 0 || this.Classwork > 20" class="alert alert-danger p-0 mt-1">
+                    <p class="m-0 p-1">الدرجه من 0 الي 20</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 my-2">
+                <label>الواجبات المنزلية</label>
+                <input type="number" class="form-control" name="Homework" [(ngModel)]="Homework"
+                    (input)="ChangeIsValid()" placeholder="أدخل الواجبات المنزلية">
+                <div *ngIf="this.Homework < 0 || this.Homework > 20" class="alert alert-danger p-0 mt-1">
+                    <p class="m-0 p-1">الدرجه من 0 الي 20</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 my-2">
+                <label>كراس النشاط</label>
+                <input type="number" class="form-control" name="Activity" [(ngModel)]="Activity"
+                    (input)="ChangeIsValid()" placeholder="أدخل كراس النشاط">
+                <div *ngIf="this.Activity < 0 || this.Activity > 20" class="alert alert-danger p-0 mt-1">
+                    <p class="m-0 p-1">الدرجه من 0 الي 20</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 my-2">
+                <label>تقييم أسبوعى</label>
+                <input type="number" class="form-control" name="Review" [(ngModel)]="Review" (input)="ChangeIsValid()"
+                    placeholder="أدخل تقييم أسبوعى" />
+                <div *ngIf="this.Review < 0 || this.Review > 20" class="alert alert-danger p-0 mt-1">
+                    <p class="m-0 p-1">الدرجه من 0 الي 20</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 my-2">
+                <label>مهام شفهية</label>
+                <input type="number" class="form-control" name="Oral" [(ngModel)]="Oral" (input)="ChangeIsValid()"
+                    placeholder="أدخل مهام شفهية" />
+                <div *ngIf="this.Oral < 0 || this.Oral > 10" class="alert alert-danger p-0 mt-1">
+                    <p class="m-0 p-1">الدرجه من 0 الي 10</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 my-2">
+                <label>مهام مهارية</label>
+                <input type="number" class="form-control" name="Missions" [(ngModel)]="Missions"
+                    (input)="ChangeIsValid()" placeholder="أدخل مهام مهارية" />
+                <div *ngIf="this.Missions < 0 || this.Missions > 5" class="alert alert-danger p-0 mt-1">
+                    <p class="m-0 p-1">الدرجه من 0 الي 5</p>
+                </div>
+            </div>
+            <div class="col-md-4 my-2">
+                <label>الحضور و المواظبة</label>
+                <input type="number" class="form-control" name="Behavior" [(ngModel)]="Behavior"
+                    (input)="ChangeIsValid()" placeholder="أدخل الحضور و المواظبة">
+                <div *ngIf="this.Behavior < 0 || this.Behavior > 5" class="alert alert-danger p-0 mt-1">
+                    <p class="m-0 p-1">الدرجه من 0 الي 5</p>
+                </div>
+            </div>
+            <div *ngIf="!IsForAll" class="col-6 col-md-4 my-2">
+                <label>الغياب</label>
+                <input type="number" class="form-control" name="Classwork" readonly [(ngModel)]="Absent">
+            </div>
+        </ng-container>
+        <ng-container *ngIf="TeacherClassesId.level===2">
+            <div class="col-6 col-md-4 my-2">
+                <label>الواجبات المنزلية</label>
+                <input type="number" class="form-control" name="Homework" [(ngModel)]="Homework"
+                    (input)="ChangeIsValid()" placeholder="أدخل الواجبات المنزلية">
+                <div *ngIf="this.Homework < 0 || this.Homework > 5" class="alert alert-danger p-0 mt-1">
+                    <p class="m-0 p-1">الدرجه من 0 الي 5</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 my-2">
+                <label>كراس النشاط</label>
+                <input type="number" class="form-control" name="Activity" [(ngModel)]="Activity"
+                    (input)="ChangeIsValid()" placeholder="أدخل كراس النشاط">
+                <div *ngIf="this.Activity < 0 || this.Activity > 5" class="alert alert-danger p-0 mt-1">
+                    <p class="m-0 p-1">الدرجه من 0 الي 5</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 my-2">
+                <label>تقييم أسبوعى</label>
+                <input type="number" class="form-control" name="Review" [(ngModel)]="Review" (input)="ChangeIsValid()"
+                    placeholder="أدخل تقييم أسبوعى" />
+                <div *ngIf="this.Review < 0 || this.Review > 5" class="alert alert-danger p-0 mt-1">
+                    <p class="m-0 p-1">الدرجه من 0 الي 5</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 my-2">
+                <label>مهام الأدائية</label>
+                <input type="number" class="form-control" name="Missions" [(ngModel)]="Missions"
+                    (input)="ChangeIsValid()" placeholder="أدخل مهام الأدائية" />
+                <div *ngIf="this.Missions < 0 || this.Missions > 10" class="alert alert-danger p-0 mt-1">
+                    <p class="m-0 p-1">الدرجه من 0 الي 10</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 my-2">
+                <label>المواظبة و السلوك</label>
+                <input type="number" class="form-control" name="Behavior" [(ngModel)]="Behavior"
+                    (input)="ChangeIsValid()" placeholder="أدخل المواظبة و السلوك">
+                <div *ngIf="this.Behavior < 0 || this.Behavior > 5" class="alert alert-danger p-0 mt-1">
+                    <p class="m-0 p-1">الدرجه من 0 الي 5</p>
+                </div>
+            </div>
+            <div *ngIf="!IsForAll" class="col-6 col-md-4 my-2">
+                <label>الغياب</label>
+                <input type="number" class="form-control" name="Classwork" readonly [(ngModel)]="Absent">
+            </div>
+        </ng-container>
+        <ng-container *ngIf="TeacherClassesId.level===3">
+            <div class="col-6 col-md-4 my-2">
+                <label>تقييم أسبوعى</label>
+                <input type="number" class="form-control" name="Review" [(ngModel)]="Review" (input)="ChangeIsValid()"
+                    placeholder="أدخل تقييم أسبوعى" />
+                <div *ngIf="this.Review < 0 || this.Review > 20" class="alert alert-danger p-0 mt-1">
+                    <p class="m-0 p-1">الدرجه من 0 الي 20</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 my-2">
+                <label>الواجبات المنزلية</label>
+                <input type="number" class="form-control" name="Homework" [(ngModel)]="Homework"
+                    (input)="ChangeIsValid()" placeholder="أدخل الواجبات المنزلية">
+                <div *ngIf="this.Homework < 0 || this.Homework > 10" class="alert alert-danger p-0 mt-1">
+                    <p class="m-0 p-1">الدرجه من 0 الي 10</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 my-2">
+                <label>المواظبة و السلوك</label>
+                <input type="number" class="form-control" name="Behavior" [(ngModel)]="Behavior"
+                    (input)="ChangeIsValid()" placeholder="أدخل المواظبة و السلوك">
+                <div *ngIf="this.Behavior < 0 || this.Behavior > 10" class="alert alert-danger p-0 mt-1">
+                    <p class="m-0 p-1">الدرجه من 0 الي 10</p>
+                </div>
+            </div>
+            <div *ngIf="!IsForAll" class="col-6 col-md-4 my-2">
+                <label>الغياب</label>
+                <input type="number" class="form-control" name="Classwork" readonly [(ngModel)]="Absent">
+            </div>
+        </ng-container>
+        <ng-container *ngIf="TeacherClassesId.level===4">
+            <div class="col-6 col-md-4 my-2">
+                <label>تقييم أسبوعى</label>
+                <input type="number" class="form-control" name="Review" [(ngModel)]="Review" (input)="ChangeIsValid()"
+                    placeholder="أدخل تقييم أسبوعى" />
+                <div *ngIf="this.Review < 0 || this.Review > 20" class="alert alert-danger p-0 mt-1">
+                    <p class="m-0 p-1">الدرجه من 0 الي 20</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 my-2">
+                <label>الواجبات المنزلية</label>
+                <input type="number" class="form-control" name="Homework" [(ngModel)]="Homework"
+                    (input)="ChangeIsValid()" placeholder="أدخل الواجبات المنزلية">
+                <div *ngIf="this.Homework < 0 || this.Homework > 10" class="alert alert-danger p-0 mt-1">
+                    <p class="m-0 p-1">الدرجه من 0 الي 10</p>
+                </div>
+            </div>
+            <div *ngIf="!IsForAll" class="col-6 col-md-4 my-2">
+                <label>الغياب</label>
+                <input type="number" class="form-control" name="Classwork" readonly [(ngModel)]="Absent">
+            </div>
+        </ng-container>
+        <button [disabled]="!IsValid" (click)="SaveScore()" class="btn btn-primary ms-auto mt-3 d-block">إضافة
+            درجات</button>
+    </div>
+    <div class="row mt-3">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover table-striped text-center">
+                    <thead class="table-dark THhight">
+                        <tr>
+                            <th class="text-center">م</th>
+                            <th>الاسم</th>
+                            <ng-container *ngIf="TeacherClassesId.level===1">
+                                <th>
+                                    <div>كراس اداء صفى</div>
+                                </th>
+                                <th>
+                                    <div>كراس الواجب</div>
+                                </th>
+                                <th>
+                                    <div>كراس النشاط</div>
+                                </th>
+                                <th>
+                                    <div>تقييم أسبوعى</div>
+                                </th>
+                                <th>
+                                    <div>مهام شفهية</div>
+                                </th>
+                                <th>
+                                    <div>مهام مهارية</div>
+                                </th>
+                                <th>
+                                    <div>حضور و مواظبة</div>
+                                </th>
+                            </ng-container>
+                            <ng-container *ngIf="TeacherClassesId.level===2">
+                                <th>
+                                    <div>كراس الواجب</div>
+                                </th>
+                                <th>
+                                    <div>كراس النشاط</div>
+                                </th>
+                                <th>
+                                    <div>تقييم أسبوعى</div>
+                                </th>
+                                <th>
+                                    <div>المهام الأدائية</div>
+                                </th>
+                                <th>
+                                    <div>المواظبة و السلوك</div>
+                                </th>
+                            </ng-container>
+                            <ng-container *ngIf="TeacherClassesId.level===3">
+                                <th>
+                                    <div>تقييم أسبوعى</div>
+                                </th>
+                                <th>
+                                    <div>الواجبات المنزلية</div>
+                                </th>
+                                <th>
+                                    <div>المواظبة و السلوك</div>
+                                </th>
+                            </ng-container>
+                            <ng-container *ngIf="TeacherClassesId.level===4">
+                                <th>
+                                    <div>تقييم أسبوعى</div>
+                                </th>
+                                <th>
+                                    <div>الواجبات المنزلية</div>
+                                </th>
+                            </ng-container>
+                            <th>
+                                <div>الغياب</div>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let student of Students; let i = index">
+                            <td class="text-center">{{ i + 1 }}</td>
+                            <td><a (click)="changestudentIndex(student.id)">{{ student.name }}</a></td>
+                            <ng-container *ngIf="TeacherClassesId.level===1">
+                                <td>{{ student.classwork }}</td>
+                                <td>{{ student.homework }}</td>
+                                <td>{{ student.activity }}</td>
+                                <td>{{ student.review }}</td>
+                                <td>{{ student.oral }}</td>
+                                <td>{{ student.missions }}</td>
+                                <td>{{ student.behavior }}</td>
+                            </ng-container>
+                            <ng-container *ngIf="TeacherClassesId.level===2">
+                                <td>{{ student.homework }}</td>
+                                <td>{{ student.activity }}</td>
+                                <td>{{ student.review }}</td>
+                                <td>{{ student.missions }}</td>
+                                <td>{{ student.behavior }}</td>
+                            </ng-container>
+                            <ng-container *ngIf="TeacherClassesId.level===3">
+                                <td>{{ student.review }}</td>
+                                <td>{{ student.homework }}</td>
+                                <td>{{ student.behavior }}</td>
+                            </ng-container>
+                            <ng-container *ngIf="TeacherClassesId.level===4">
+                                <td>{{ student.review }}</td>
+                                <td>{{ student.homework }}</td>
+                            </ng-container>
+                            <td>{{ student.absent }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="d-flex justify-content-between">
+        <button (click)="ViewAlert()" class="btn btn-primary">حفظ الدرجات </button>
+        <button (click)="ViewAlert2()" class="btn btn-primary">رفع الدرجات </button>
+    </div>
+</div>
+
+<div class="row" *ngIf="showAverages">
+    <h4 class="text-success text-center mb-5 mt-5">متوسط درجات الفصل</h4>
+    <table class="table table-responsive table-bordered table-striped text-center">
+        <thead class="table-dark">
+            <tr>
+                <th>الفصل</th>
+                <ng-container *ngIf="TeacherClassesId.level===1">
+                    <th>
+                        <div>كراس اداء صفى</div>
+                    </th>
+                    <th>
+                        <div>كراس الواجب</div>
+                    </th>
+                    <th>
+                        <div>كراس النشاط</div>
+                    </th>
+                    <th>
+                        <div>تقييم أسبوعى</div>
+                    </th>
+                    <th>
+                        <div>مهام شفهية</div>
+                    </th>
+                    <th>
+                        <div>مهام مهارية</div>
+                    </th>
+                    <th>
+                        <div>حضور و مواظبة</div>
+                    </th>
+                </ng-container>
+                <ng-container *ngIf="TeacherClassesId.level===2">
+                    <th>
+                        <div>كراس الواجب</div>
+                    </th>
+                    <th>
+                        <div>كراس النشاط</div>
+                    </th>
+                    <th>
+                        <div>تقييم أسبوعى</div>
+                    </th>
+                    <th>
+                        <div>المهام الأدائية</div>
+                    </th>
+                    <th>
+                        <div>المواظبة و السلوك</div>
+                    </th>
+                </ng-container>
+                <ng-container *ngIf="TeacherClassesId.level===3">
+                    <th>
+                        <div>تقييم أسبوعى</div>
+                    </th>
+                    <th>
+                        <div>الواجبات المنزلية</div>
+                    </th>
+                    <th>
+                        <div>المواظبة و السلوك</div>
+                    </th>
+                </ng-container>
+                <ng-container *ngIf="TeacherClassesId.level===4">
+                    <th>
+                        <div>تقييم أسبوعى</div>
+                    </th>
+                    <th>
+                        <div>الواجبات المنزلية</div>
+                    </th>
+                </ng-container>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>{{Average.name}}</td>
+                <ng-container *ngIf="TeacherClassesId.level===1">
+                    <td>{{ Average.classwork }}%</td>
+                    <td>{{ Average.homework }}%</td>
+                    <td>{{ Average.activity }}%</td>
+                    <td>{{ Average.review }}%</td>
+                    <td>{{ Average.oral }}%</td>
+                    <td>{{ Average.missions }}%</td>
+                    <td>{{ Average.behavior }}%</td>
+                </ng-container>
+                <ng-container *ngIf="TeacherClassesId.level===2">
+                    <td>{{ Average.homework }}%</td>
+                    <td>{{ Average.activity }}%</td>
+                    <td>{{ Average.review }}%</td>
+                    <td>{{ Average.missions }}%</td>
+                    <td>{{ Average.behavior }}%</td>
+                </ng-container>
+                <ng-container *ngIf="TeacherClassesId.level===3">
+                    <td>{{ Average.review }}%</td>
+                    <td>{{ Average.homework }}%</td>
+                    <td>{{ Average.behavior }}%</td>
+                </ng-container>
+                <ng-container *ngIf="TeacherClassesId.level===4">
+                    <td>{{ Average.review }}%</td>
+                    <td>{{ Average.homework }}%</td>
+                </ng-container>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div *ngIf="VAlert"
+    class="ViewAlert position-fixed z-3 top-0 start-0 end-0 bottom-0 d-flex justify-content-center align-items-center">
+    <div class="bg-white p-5 rounded">
+        <div class="text-center mb-4">
+            <h2>هل تريد تأكيد حفظ بيانات الطلاب؟</h2>
+        </div>
+
+        <div class="d-flex justify-content-between my-3">
+            <button (click)="SaveStudentScore();" class="btn btn-primary">تأكيد الحفظ</button>
+            <button (click)="VAlert = false" class="btn btn-primary">إلغاء</button>
+        </div>
+    </div>
+</div>
+
+<div *ngIf="VAlert2"
+    class="ViewAlert position-fixed z-3 top-0 start-0 end-0 bottom-0 d-flex justify-content-center align-items-center">
+    <div class="bg-white p-5 rounded">
+        <div class="text-center mb-4">
+            <h2>هل تريد تأكيد رفع بيانات الطلاب؟</h2>
+        </div>
+        <div class="d-flex justify-content-between my-3">
+            <button (click)="SaveStudentScoreOut()" class="btn btn-primary">تأكيد الرفع</button>
+            <button (click)="ViewAlert2()" class="btn btn-primary">إلغاء</button>
+        </div>
+    </div>
+</div>

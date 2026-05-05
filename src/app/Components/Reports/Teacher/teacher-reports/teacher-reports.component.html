@@ -1,0 +1,23 @@
+<div class="mt-2">
+    <h4 class="text-center">نوع التقرير</h4>
+    <div class="d-flex justify-content-around mt-2">
+        <label><input type="radio" name="radiotype" id="radiotype" (click)="ChangeReport('Weekly')" class="mx-2">إسبوعي</label>
+        <label><input type="radio" name="radiotype" id="radiotype" (click)="ChangeReport('Monthly')" class="mx-2">شهري</label>
+        <label><input type="radio" name="radiotype" id="radiotype" (click)="ChangeReport('Avg')" class="mx-2">متوسط</label>
+        <label><input type="radio" name="radiotype" id="radiotype" (click)="ChangeReport('Term')" class="mx-2">ترم</label>
+    </div>
+</div>
+<div class="mt-4">
+    <section *ngIf="ReportType==='Weekly'">
+        <app-weekly-report></app-weekly-report>
+    </section>
+    <section *ngIf="ReportType==='Monthly'">
+        <app-monthly-report></app-monthly-report>
+    </section>
+    <section *ngIf="ReportType==='Avg'">
+        <app-avrage-report></app-avrage-report>
+    </section>
+    <section *ngIf="ReportType==='Term'">
+        <app-term-report></app-term-report>
+    </section>
+</div>

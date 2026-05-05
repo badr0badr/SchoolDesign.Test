@@ -1,0 +1,95 @@
+<div *ngIf="apierror" class="alert alert-danger p-0 mt-1">
+    <p class="m-0 p-1">{{apierror}}</p>
+</div>
+<div class="col-md-4 mt-2">
+    <label for="TeacherId"> الشهر </label>
+    <select class="form-control" name="ClassId" [(ngModel)]="Month" (change)="GetWeeksForMonth()">
+        <!-- <option disabled selected value=''>اختر الشهر </option> -->
+        <option *ngFor="let opt of Months" value={{opt.id}}>{{ opt.name }}</option>
+    </select>
+</div>
+<div class="col-md-4 mt-2">
+    <label for="TeacherId"> الأسبوع</label>
+    <select class="form-control" name="WeekId" [(ngModel)]="WeekId">
+        <!-- <option disabled selected value=''>الأسبوع</option> -->
+        <option *ngFor="let opt of WeekIds" value={{opt.id}}>{{ opt.name }}</option>
+    </select>
+</div>
+
+<div class="col-md-4 mt-2 text-center">
+    <button (click)="IsClassExist()" class="btn btn-primary ms-auto mt-3">عرض</button>
+</div>
+
+
+<!-- ---------الجداول--------- -->
+<div class="container-fluid mt-3">
+    <div class="card shadow-sm mb-4">
+        <div class="table-responsive">
+            <table class="table table-hover text-center align-middle mb-0">
+                <thead>
+                    <tr class="table-dark">
+                        <th rowspan="2">الصف الدراسي</th>
+                        <th colspan="3">التقييم الأسبوعي (%)</th>
+                        <th *ngFor="let sub of MonitorData.subjects" rowspan="2">{{sub}}</th>
+                    </tr>
+                    <tr>
+                        <th>الواجب</th>
+                        <th>المواظبة</th>
+                        <th>السلوك</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let stage of StagesData" (click)="ShowClasses(stage)" style="cursor: pointer;">
+                        <td>{{stage.stageName}}</td>
+                        <td>{{stage.homeworkRate}}%</td>
+                        <td>{{stage.attendanceRate}}%</td>
+                        <td>{{stage.behaviorRate}}%</td>
+                        <td *ngFor="let s of stage.subjectStatuses">{{s}}%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div *ngIf="showClassesTable" class="card shadow-sm mb-4 border-info">
+        <div class="card-header bg-info text-white">فصول {{SelectedStageName}}</div>
+        <div class="table-responsive">
+            <table class="table table-bordered text-center mb-0">
+                <thead>
+                    <tr class="table-dark">
+                        <th>اسم الفصل</th>
+                        <th *ngFor="let sub of MonitorData.subjects">{{sub}}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let cls of MonitorData.classes" (click)="ShowStudents(cls)" style="cursor: pointer;">
+                        <td>{{cls.className}}</td>
+                        <td *ngFor="let s of cls.subjects">{{s.status}}%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div *ngIf="showStudentsTable" class="card shadow-sm mb-4 border-dark">
+        <div class="card-header bg-dark text-white">درجات طلاب فصل {{SelectedClassName}}</div>
+        <div class="table-responsive">
+            <table class="table table-striped text-center mb-0">
+                <thead>
+                    <tr class="table-dark">
+                        <th>#</th>
+                        <th>اسم الطالب</th>
+                        <th *ngFor="let sub of MonitorData.subjects">{{sub}}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let st of StudentsList; let i = index">
+                        <td>{{i + 1}}</td>
+                        <td>{{st.studentName}}</td>
+                        <td *ngFor="let score of st.subjectScores">{{score}}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

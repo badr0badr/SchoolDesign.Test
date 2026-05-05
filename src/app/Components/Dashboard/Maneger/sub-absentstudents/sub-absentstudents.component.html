@@ -1,0 +1,53 @@
+<div *ngIf="apierror" class="alert alert-danger p-0 mt-1">
+    <p class="m-0 p-1">{{apierror}}</p>
+</div>
+<div *ngIf="pivotedData.length > 0">
+    <table>
+        <thead>
+            <tr>
+                <th>الفصل</th>
+                <th *ngFor="let lesson of lessonHeaders">
+                    {{ lesson }}
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let row of pivotedData">
+                <td class="text-center">
+                    <strong>{{ row.classFullId }}</strong>
+                </td>
+                <td *ngFor="let record of row.records" (click)="ShowAbsentData(record.id,record.classId,record.lessonNumber)" style="cursor: pointer">
+                    <div>{{ record.teacherName }}</div>
+                    <div
+                        [ngClass]="{'absent-highlight': record.absent === 'Yes','absent-highlight no': record.absent !== 'Yes'}">
+                        {{ record.absent }}
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div *ngIf="AbsentData.length>0" class="row">
+    <h3 class="mt-4">تفاصيل غياب الصف <span dir="ltr">{{ClassId}}</span></h3>
+    <h3 class="mt-4">الحصه رقم {{Lesson}}</h3>
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th class="text-center">م</th>
+                <th>اسم الطالب</th>
+                <th>الحضور</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let student of AbsentData; let i = index">
+                <td class="text-center">{{ i + 1 }}</td>
+                <td>{{ student.studentName }}</td>
+                <td class="text-center">
+                    <span *ngIf="student.isExist===true" class="text-success"><i class="fa-solid fa-check"></i></span>
+                    <span *ngIf="student.isExist===false" class="text-danger"><i class="fa-solid fa-xmark"></i></span>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <button (click)="CloseView()" class="btn btn-primary">إلغاء</button>
+</div>

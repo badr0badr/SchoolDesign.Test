@@ -1,0 +1,51 @@
+<div *ngIf="apierror" class="alert alert-danger p-0 mt-1">
+    <p class="m-0 p-1">{{apierror}}</p>
+</div>
+<div class="row mt-2">
+    <div class="col-md-4 mt-2">
+                         <label>  اسم الفصل </label>
+        <select class="form-control" name="ClassId" (change)="changeTC()" [(ngModel)]="TCID">
+            <option disabled selected value=''>فصل</option>
+            <option *ngFor="let opt of TeacherClassesIds" value={{opt.id}}>
+                <div>{{ opt.classFullId }}</div> ({{opt.subjectName}})
+            </option>
+        </select>
+    </div>
+    <div class="col-md-4 mt-2">
+                         <label>   الأسبوع </label>
+        <select class="form-control" name="WeekId" [(ngModel)]="WeekId">
+            <option disabled selected value=''>الأسبوع</option>
+            <option *ngFor="let opt of WeekIds" value={{opt.id}}>{{ opt.name }}</option>
+        </select>
+    </div>
+    <div class="col-md-4 mt-2 text-center">
+        <button (click)="GetReport()" class="btn btn-primary ms-auto mt-3">عرض</button>
+    </div>
+</div>
+<div class="row mt-3" *ngIf="Students.length>0">
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th class="text-center">م</th>
+                <th>الاسم</th>
+                <th>تقييم أسبوعى</th>
+                <th>الواجبات المنزلية</th>
+                <th>المواظبة و السلوك</th>
+                <th>المجموع</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let student of Students; let i = index">
+                <td class="text-center">{{ (i + 1) }}</td>
+                <td>{{ student.name }}</td>
+                <td>{{ student.review }}</td>
+                <td>{{ student.homework }}</td>
+                <td>{{ student.behavior }}</td>
+                <td>{{ student.total }}</td>
+            </tr>
+        </tbody>
+    </table>
+    <div>
+        <a (click)="Download()" class="btn btn-primary ms-auto mt-3 d-block">تحميل التقرير</a>
+    </div>
+</div>

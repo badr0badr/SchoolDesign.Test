@@ -1,0 +1,151 @@
+<div *ngIf="apierror" class="alert alert-danger p-0 mt-1">
+    <p class="m-0 p-1">{{apierror}}</p>
+</div>
+<div class="row mt-3">
+    <div class="col-md-4">
+        <label for="TeacherId"> المادة </label>
+        <select class="form-control" name="SubjectId" [(ngModel)]="subjectId">
+            <option disabled selected value=''>الماده 
+                
+            </option>
+            <option *ngFor="let opt of Subjects" value={{opt.id}}>{{ opt.name }}</option>
+        </select>
+    </div>
+    <div class="col-md-4">
+        <label for="TeacherId"> شهر </label>
+        <select class="form-control" name="ClassId" [(ngModel)]="month">
+            <option disabled selected value=''>شهر</option>
+            <option *ngFor="let opt of Months" value={{opt.id}}>{{ opt.name }}</option>
+        </select>
+    </div>
+</div>
+
+<div class="row mt-3">
+    <div class="col-md-3">
+        <button class="btn btn-primary" (click)="onSearch()">بحث</button>
+    </div>
+</div>
+<div class="row mt-3" *ngIf="data.length>0">
+    <div class="table-responsive col-md-12">
+        <table class="table table-bordered table-striped text-center">
+            <thead>
+                <tr class="table-dark">
+                    <th>الفصل</th>
+                    <th>المعلم</th>
+                    <th *ngFor="let week of Weeks">{{week}}</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let item of data">
+                    <td>{{ item.classFullId }}</td>
+                    <td>{{ item.teacherName }}</td>
+                    <td *ngFor="let score of item.weekChecked">
+                        <a *ngIf="score.check===true" (click)="GetAverage(score.weekId,item.classId,subjectId)"> <i class="fa-solid fa-check text-success"></i> </a>
+                        <i *ngIf="score.check===false" class="fa-solid fa-xmark text-danger"></i>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+<div class="row" *ngIf="Average">
+    <h4 class="text-success text-center mb-3">متوسط الفصل</h4>
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>الفصل</th>
+                <ng-container *ngIf="Average.level===1">
+                    <th>
+                        <div class="rotated">كراس اداء صفى</div>
+                    </th>
+                    <th>
+                        <div class="rotated">كراس الواجب</div>
+                    </th>
+                    <th>
+                        <div class="rotated">كراس النشاط</div>
+                    </th>
+                    <th>
+                        <div class="rotated">تقييم أسبوعى</div>
+                    </th>
+                    <th>
+                        <div class="rotated">مهام شفهية</div>
+                    </th>
+                    <th>
+                        <div class="rotated">مهام مهارية</div>
+                    </th>
+                    <th>
+                        <div class="rotated">حضور و مواظبة</div>
+                    </th>
+                </ng-container>
+                <ng-container *ngIf="Average.level===2">
+                    <th>
+                        <div class="rotated">كراس الواجب</div>
+                    </th>
+                    <th>
+                        <div class="rotated">كراس النشاط</div>
+                    </th>
+                    <th>
+                        <div class="rotated">تقييم أسبوعى</div>
+                    </th>
+                    <th>
+                        <div class="rotated">المهام الأدائية</div>
+                    </th>
+                    <th>
+                        <div class="rotated">المواظبة و السلوك</div>
+                    </th>
+                </ng-container>
+                <ng-container *ngIf="Average.level===3">
+                    <th>
+                        <div class="rotated">تقييم أسبوعى</div>
+                    </th>
+                    <th>
+                        <div class="rotated">الواجبات المنزلية</div>
+                    </th>
+                    <th>
+                        <div class="rotated">المواظبة و السلوك</div>
+                    </th>
+                </ng-container>
+                <ng-container *ngIf="Average.level===4">
+                    <th>
+                        <div class="rotated">تقييم أسبوعى</div>
+                    </th>
+                    <th>
+                        <div class="rotated">الواجبات المنزلية</div>
+                    </th>
+                </ng-container>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>{{Average.name}}</td>
+                <ng-container *ngIf="Average.level===1">
+                    <td>{{ Average.classwork }}</td>
+                    <td>{{ Average.homework }}</td>
+                    <td>{{ Average.activity }}</td>
+                    <td>{{ Average.review }}</td>
+                    <td>{{ Average.oral }}</td>
+                    <td>{{ Average.missions }}</td>
+                    <td>{{ Average.behavior }}</td>
+                </ng-container>
+                <ng-container *ngIf="Average.level===2">
+                    <td>{{ Average.homework }}</td>
+                    <td>{{ Average.activity }}</td>
+                    <td>{{ Average.review }}</td>
+                    <td>{{ Average.missions }}</td>
+                    <td>{{ Average.behavior }}</td>
+                </ng-container>
+                <ng-container *ngIf="Average.level===3">
+                    <td>{{ Average.review }}</td>
+                    <td>{{ Average.homework }}</td>
+                    <td>{{ Average.behavior }}</td>
+                </ng-container>
+                <ng-container *ngIf="Average.level===4">
+                    <td>{{ Average.review }}</td>
+                    <td>{{ Average.homework }}</td>
+                </ng-container>
+            </tr>
+        </tbody>
+    </table>
+</div>

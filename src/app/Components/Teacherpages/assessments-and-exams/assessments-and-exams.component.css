@@ -1,0 +1,23 @@
+.diagonal-header {
+  position: relative;
+  background: linear-gradient(to top left, transparent 49.5%, #525252 49.5%, #292929 50.5%, transparent 50.5%);
+  width: 150px; 
+  height: 80px;
+  padding: 0 !important;
+}
+
+.diagonal-header span {
+  position: absolute;
+  padding: 5px;
+  font-weight: bold;
+}
+
+.top-right {
+  top: 2px;
+  left: 5px; 
+}
+
+.bottom-left {
+  bottom: 2px;
+  right: 5px;
+}
